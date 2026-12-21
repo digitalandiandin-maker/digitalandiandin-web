@@ -1,0 +1,223 @@
+# Panduan Instalasi Digitalandiandin v1.0.0
+
+Web app portofolio & layanan digital: landing page publik bertema dunia pastel, **Area Klien** (tagihan, unggah bukti, kwitansi PDF ber-QR), dan **Panel Admin** (Studio Konten, Kelola Data, Leads, Klien & Pesanan, Tagihan, CRM, WhatsApp, CS AI, Migrasi).
+
+| Bagian | Teknologi | Tempat |
+|---|---|---|
+| Backend (server + database) | Google Apps Script + Google Sheets + Google Drive | Akun Google Anda |
+| Frontend (tampilan) | HTML/CSS/JS murni, PWA | GitHub Pages |
+
+Waktu pemasangan: ±40–60 menit. Kerjakan di laptop.
+
+---
+
+## Isi paket
+
+```
+digitalandiandin-web/           ← folder ini yang dikirim ke GitHub (root repository)
+├── index.html                  Landing page publik
+├── klien.html                  Area Klien
+├── admin.html                  Panel Admin
+├── manifest.json, sw.js        PWA (bisa dipasang di HP)
+├── css/  js/  img/  fonts/
+├── README.md
+└── PANDUAN-INSTALASI.md        (berkas ini)
+```
+
+Berkas backend **tidak** ada di ZIP. Ada 9 berkas yang diserahkan terpisah: `appsscript.json`, `Kode.gs`, `Konten.gs`, `Tagihan.gs`, `Notifikasi.gs`, `CRM.gs`, `AI.gs`, `Migrasi.gs`, `Setup.gs`.
+
+---
+
+## Tahap A — Backend (Google Apps Script)
+
+1. Masuk ke Google dengan **akun yang akan menjadi pemilik** aplikasi, lalu buka <https://script.google.com/home/projects/create>. Ganti nama proyek menjadi **Digitalandiandin Backend**.
+2. Klik **⚙ Setelan proyek** dan centang **Tampilkan file manifes "appsscript.json" di editor**.
+3. Tempel 9 berkas backend:
+   - `appsscript.json` sudah ada. Ganti seluruh isinya.
+   - `Kode.gs` bawaan diganti isinya. Di Apps Script berbahasa Inggris berkas ini bernama `Code.gs`; ubah namanya menjadi `Kode` lewat **⋮ → Ganti nama**.
+   - Untuk 7 berkas lain, klik **+ → Skrip**, isi nama tanpa `.gs`, tempel isinya, lalu **Ctrl+S**.
+4. Pilih fungsi **`setupAppEnvironment`** (di `Setup.gs`) lalu klik **▷ Jalankan**.
+   - Saat muncul **Tinjau izin**, pilih akun Anda. Di layar **Google belum memverifikasi aplikasi ini**, klik **Lanjutan → Buka … (tidak aman) → Izinkan**.
+   - Tunggu sampai log menulis **Setup selesai**.
+
+   Fungsi ini membuat:
+   - folder Drive `DIGITALANDIANDIN` (berisi `Aset`, `Bukti-Bayar`, `Backup`);
+   - spreadsheet `DB_DIGITALANDIANDIN` (21 tab), dengan kolom nomor HP berformat teks agar angka 0 di depan tidak hilang;
+   - data awal **contoh**;
+   - rahasia di Script Properties;
+   - akun Owner dan akses darurat;
+   - pemicu tiap 1 menit.
+
+5. **Catat dua kata sandi di log sekarang.** Keduanya hanya tampil sekali:
+   ```
+   🔐 SANDI DARURAT (simpan sekarang — hanya tampil sekali)
+      Email/nama pengguna : darurat
+      Kata sandi          : XXXXXXXXXXXXXXXX
+   👤 AKUN ADMIN AWAL (Owner) — wajib ganti sandi saat masuk pertama
+      Email      : email-anda@gmail.com
+      Kata sandi : XXXXXXXXXXXX
+   ```
+6. Klik **Deploy → Deployment baru → ⚙ → Aplikasi web**. Isi **Jalankan sebagai: Saya** dan **Yang memiliki akses: Siapa saja**, klik **Deploy**, lalu salin **URL Aplikasi web** (berakhiran `/exec`).
+7. Uji dengan membuka `URL/exec?ping=1` di browser. Hasilnya harus diawali `{"ok":true`.
+
+> Akses harus **Siapa saja**. Keamanan tetap terjaga karena setiap aksi diperiksa di server: token login (HMAC, 12 jam), peran (Owner / CS / Klien), dan batas percobaan.
+
+---
+
+## Tahap B — Frontend (GitHub Pages)
+
+1. Ekstrak `digitalandiandin-web-v1.0.0.zip`. Folder `digitalandiandin-web` adalah **folder kerja Anda**. Di dalamnya langsung ada `index.html`. Jangan masuk lebih dalam, jangan naik satu level.
+2. Buka `js/config.js` dengan Notepad dan ganti URL contoh dengan URL `/exec` Anda:
+   ```js
+   window.CONFIG = Object.assign({
+     GAS_API_URL: 'https://script.google.com/macros/s/XXXX/exec',
+     APP_NAMA: 'Digitalandiandin',
+     VERSI: '1.0.0'
+   }, window.CONFIG || {});
+   ```
+3. Pasang Git (<https://git-scm.com/download/win>), lalu jalankan sekali:
+   ```
+   git config --global user.name "Nama Anda"
+   git config --global user.email "email-github@contoh.com"
+   ```
+4. Buat repository di <https://github.com/new>, misalnya bernama `digitalandiandin`. Pilih **Public** dan **jangan** centang README.
+5. Buka folder kerja di File Explorer, ketik `powershell` di kolom alamat, lalu tekan Enter. **Pastikan dulu** perintah `dir` menampilkan `index.html`, `admin.html`, `css`, dan `js`. Setelah itu jalankan satu per satu:
+   ```
+   git init
+   git add .
+   git commit -m "Digitalandiandin v1.0.0"
+   git branch -M main
+   git remote add origin https://github.com/USERNAME/digitalandiandin.git
+   git push -u origin main
+   ```
+   Bila diminta *Password*, tempel **Personal Access Token** (<https://github.com/settings/tokens>, centang `repo`). Layar memang tetap kosong saat token ditempel.
+6. Di repository GitHub, buka **Settings → Pages**. Atur **Source: Deploy from a branch**, **Branch: main / (root)**, lalu **Save**. Centang **Enforce HTTPS**. Setelah 1–2 menit situs tampil di `https://USERNAME.github.io/digitalandiandin/`.
+
+Alamat penting:
+
+| Halaman | Alamat |
+|---|---|
+| Situs publik | `https://USERNAME.github.io/digitalandiandin/` |
+| Panel Admin | `…/admin.html` |
+| Area Klien | `…/klien.html` |
+| Cek keaslian kwitansi (dari QR) | `…/#kwitansi=KODE` |
+
+Untuk memperbarui situs, jalankan `git add .` → `git commit -m "…"` → `git push`. Situs berubah dalam 1–2 menit (tekan **Ctrl+Shift+R** bila masih versi lama).
+
+---
+
+## Tahap C — Masuk pertama & setelan awal
+
+1. Buka **admin.html**. Masuk dengan email Owner dan sandi dari log, lalu **ganti sandi** saat diminta.
+   - Bila perlu, masuk dengan email `darurat` dan sandi darurat.
+   - Login pertama otomatis mencatat alamat situs (`APP_URL`) untuk tautan di WA, email, dan QR kwitansi.
+2. Buka **Studio Konten**:
+   - isi nama brand, nomor WhatsApp, tagline, foto profil, CV, dan musik;
+   - atur teks hero, callout 01–05 (format `Judul|Sub|x,y,ax,ay` untuk menggeser posisi), badges, tech stack, sosial, dan alur;
+   - atur promo (pita & hitung mundur);
+   - atur efek: kupu-kupu, awan, dan kilau CTA (bisa dimatikan).
+3. Ganti **data contoh** lewat menu **Kelola Data** (dropdown):
+   - **Hero Slide**: banyak gambar, berganti otomatis.
+   - **Portofolio**: banyak gambar per kartu (slideshow).
+   - **Produk & Layanan**: **harga contoh wajib diganti**.
+   - **Testimoni**: hanya pakai ulasan asli dengan izin klien.
+   - **FAQ**.
+
+   Cara cepat: jalankan `hapusDataContoh` di Apps Script.
+4. Isi **METODE_BAYAR** di Studio Konten, satu baris per metode, format `Bank BCA|1234567890|a.n. Nama Anda`. Teks ini tampil di Area Klien, di situs, dan dibaca CS AI.
+5. **WhatsApp (Fonnte)**:
+   1. Daftar di <https://fonnte.com>, buka **Device**, lalu pindai QR dengan nomor WA usaha.
+   2. Salin token.
+   3. Di panel, buka **WhatsApp & Notifikasi → Konfigurasi**, tempel token, lalu klik **Cek perangkat** (status harus `connect`) dan **Kirim tes WA**.
+   4. Nyalakan saklar dan isi **WA admin**.
+   5. Atur **Matriks notifikasi** (lead baru, akses klien, tagihan terbit, bukti masuk, verifikasi, pengingat H-3/H-0, progres proyek).
+
+   Token hanya disimpan di Script Properties dan selalu tampil tersamar.
+6. **CS AI**:
+   1. Buka **CS AI → Penyedia AI**.
+   2. Tempel kunci dari salah satu atau lebih penyedia:
+      - Google Gemini: <https://aistudio.google.com/apikey>
+      - Groq: <https://console.groq.com/keys>
+      - OpenRouter: <https://openrouter.ai/settings/keys>
+      - Mistral: <https://console.mistral.ai/api-keys>
+   3. Pilih model dari dropdown. Model langsung diuji (✓/✗).
+   4. Atur urutan dengan ↑↓. Bila satu penyedia habis kuota, penyedia berikutnya dipakai otomatis.
+
+   Tab **Pengetahuan** untuk menambah info manual. CS AI otomatis membaca paket, harga, portofolio, FAQ, alur, dan metode bayar. Tanpa kunci AI, CS tetap menjawab dari FAQ, daftar paket, cara bayar, dan kontak.
+7. (Opsional) Tambah pengguna **Customer Service** di **Data & Sistem → Pengguna & peran**. CS bisa mengakses Dasbor, Testimoni, FAQ, Leads, CRM, Blast WA, dan riwayat chat.
+8. Uji alur:
+   1. Isi form kontak di situs. Lead masuk ke **Leads** dan **CRM**, dan WA admin menerima notifikasi.
+   2. **Klien & Pesanan → Klien baru**. Sandi klien tampil sekali; bisa juga dikirim lewat WA.
+   3. Buat **Pesanan baru** (centang "Tampil sebagai quest" untuk menampilkan progres di situs).
+   4. **Tagihan & Pembayaran → Terbitkan** (pola DP 50% / lunas / 3 termin).
+   5. Klien masuk di **klien.html** dengan no. pesanan atau no. WA, mencentang beberapa tagihan, lalu mengunggah **satu bukti transfer**.
+   6. Admin membuka **Verifikasi** dan memilih Terima. Kwitansi `KW-2026-000001` terbit. Klien mengunduh PDF ber-QR, dan QR membuka halaman cek keaslian.
+
+---
+
+## Pasang di HP (PWA)
+
+- **Android (Chrome)**: menu **⋮ → Instal aplikasi**.
+- **iPhone (Safari)**: **Bagikan → Tambahkan ke Layar Utama**.
+
+---
+
+## Pindah data dari app lama (Migrasi)
+
+1. Buka **Data & Sistem → Migrasi data lama** dan tempel URL Google Sheets lama. Spreadsheet itu hanya dibaca, tidak pernah diubah.
+2. Klik **Baca daftar sheet**. Tujuan (Leads, Klien, Portofolio, Layanan, Testimoni, FAQ, CRM) dan pencocokan kolom ditebak dari nama judul kolom.
+3. Klik **Pindai (simulasi)** untuk melihat jumlah yang akan ditambah, diperbarui, dan dilewati.
+4. Klik **Impor sekarang**. Cadangan dibuat otomatis lebih dulu.
+5. Impor aman diulang tanpa data dobel. Jalankan sekali lagi tepat sebelum beralih (cutover) untuk menangkap data terbaru.
+6. Testimoni hasil impor disembunyikan dulu sampai Anda memastikan ada izin. Klien hasil impor belum punya sandi: buka **Klien → Reset sandi**.
+
+Spreadsheet lama harus bisa dibuka oleh akun pemilik Apps Script.
+
+---
+
+## Fungsi yang bisa dijalankan dari editor Apps Script
+
+| Fungsi | Kegunaan |
+|---|---|
+| `setupAppEnvironment` | Setup awal. Aman diulang: rahasia & data yang sudah ada tidak ditimpa |
+| `hapusDataContoh` | Menghapus portofolio, paket, testimoni, dan hero contoh |
+| `resetSandiOwner` | Membuat sandi baru untuk Owner (tampil di log) |
+| `resetAksesDarurat` | Membuat sandi darurat baru dan membuka kunci |
+| `pasangTrigger` | Memasang ulang pemicu tiap 1 menit bila hilang |
+| `backupSekarang` | Salin spreadsheet ke folder Backup (otomatis tiap Minggu, 8 terakhir disimpan) |
+| `bersihkanCache` | Jalankan setelah Anda mengedit langsung di Google Sheets |
+| `rotasiSecretSesi` | Mengeluarkan semua orang (bila curiga ada kebocoran) |
+
+---
+
+## Jika ada masalah
+
+| Gejala | Penyebab & solusi |
+|---|---|
+| Situs menampilkan "Mode demo — isi GAS_API_URL" | `js/config.js` masih berisi alamat contoh. Isi lalu kirim ulang dengan `git push`. |
+| 404 di GitHub Pages | `index.html` tidak berada di root repository (folder yang di-push salah). Push ulang dari folder `digitalandiandin-web`. |
+| "Tidak dapat terhubung ke server" | URL harus berakhiran `/exec` dan akses deployment harus **Siapa saja**. |
+| Kode backend diubah tetapi tidak berpengaruh | **Deploy → Kelola deployment → ✎ → Versi baru → Deploy**. URL tetap sama. |
+| WA tidak terkirim / antrean menumpuk | Periksa token, status perangkat Fonnte (`connect`), saklar WA, dan pemicu (jalankan `pasangTrigger`). Lihat tab **Antrean & Riwayat**. |
+| CS menjawab "belum bisa menjawab" | Belum ada kunci AI atau semua penyedia gagal. Isi kunci di **CS AI**, lalu tambah info di tab **Pengetahuan**. |
+| Gambar dari Drive tidak tampil | Unggah lewat tombol unggah di panel (otomatis dibagikan), atau atur berkas Drive ke "Siapa saja yang memiliki link". |
+| Edit langsung di Sheets belum terlihat | Cache diperbarui paling lama 1 jam. Untuk seketika, jalankan `bersihkanCache` atau klik tombol ↻ di panel. |
+| "Terlalu banyak percobaan" saat login | Terkunci 15 menit setelah 5 kali salah. Owner bisa menunggu atau menjalankan `resetSandiOwner` / `resetAksesDarurat`. |
+
+---
+
+## Keamanan & batasan
+
+- Semua rahasia hanya ada di **Script Properties**, tidak di kode, Sheets, atau frontend. Rahasia itu meliputi secret sesi, secret QR, hash sandi darurat, token Fonnte, dan kunci AI. Jangan menambah editor proyek Apps Script sembarangan.
+- Sandi disimpan sebagai hash + salt (300 iterasi HMAC). Login dikunci 15 menit setelah 5 kali salah.
+- Kuota akun Google gratis:
+  - email ±100 per hari;
+  - UrlFetch ±20.000 per hari;
+  - pemicu ±90 menit per hari.
+- Paket AI gratis bisa memakai data untuk pelatihan model. Jangan masukkan data pribadi ke Pengetahuan CS AI.
+- Kecepatan dijaga dengan beberapa cara:
+  - tabel di-cache berversi;
+  - beberapa data diambil dalam 1 panggilan (batch);
+  - menyimpan dan memuat ulang terjadi dalam 1 panggilan;
+  - data diambil lebih dulu saat browser senggang;
+  - tombol F5 langsung menampilkan data tersimpan.

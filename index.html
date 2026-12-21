@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digitalandiandin — Jasa Pembuatan Web App & Portofolio</title>
+<meta name="description" content="Portofolio dan layanan pembuatan web app berbasis Google Sheets & Apps Script: cepat, responsif, dan mudah dikelola.">
+<meta name="theme-color" content="#F04E8C">
+<meta property="og:title" content="Digitalandiandin — Jasa Pembuatan Web App">
+<meta property="og:description" content="Lihat portofolio, testimoni, dan paket pembuatan web app. Konsultasi gratis lewat WhatsApp.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/ikon-192.png">
+<link rel="apple-touch-icon" href="img/ikon-192.png">
+<link rel="preload" href="img/dunia-1.webp" as="image">
+<link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/inti.css?v=1.0.0">
+<link rel="stylesheet" href="css/publik.css?v=1.0.0">
+<script>window.CONFIG = { AREA: 'pub' };</script>
+<script src="js/config.js?v=1.0.0" defer></script>
+<script src="js/ikon.js?v=1.0.0" defer></script>
+<script src="js/inti.js?v=1.0.0" defer></script>
+<script src="js/demo-data.js?v=1.0.0" defer></script>
+<script src="js/efek.js?v=1.0.0" defer></script>
+<script src="js/publik.js?v=1.0.0" defer></script>
+<script src="js/cs.js?v=1.0.0" defer></script>
+</head>
+<body>
+<a class="sr" href="#about">Lewati ke konten</a>
+<div class="lapis-awan halaman" id="awanHalaman" aria-hidden="true"></div>
+
+<header class="kepala" id="kepala">
+  <a class="logo" href="#home" id="logo" aria-label="Beranda"><span data-s="BRAND">Digitalandiandin</span><svg class="ic hati" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 5 6.4 5c2 0 3.6 1.2 4.4 2.6h2.4C14 6.2 15.6 5 17.6 5 21 5 23.1 8.5 21.6 11.8 19.5 16.4 12 21 12 21z"/></svg></a>
+  <nav class="nav kaca" id="nav" aria-label="Menu utama">
+    <a href="#home" class="aktif" data-ikon="house">HOME</a>
+    <a href="#about" data-ikon="user">ABOUT</a>
+    <a href="#projects" data-ikon="laptop">PROJECTS</a>
+    <a href="#skills" data-ikon="wrench">SKILLS</a>
+    <a href="#journal" data-ikon="book-open">JOURNAL</a>
+    <a href="#contact" data-ikon="send">CONTACT</a>
+  </nav>
+  <div class="kepala-aksi">
+    <button class="tbl-ikon bulan" id="tblMalam" aria-pressed="false" aria-label="Mode malam" data-ikon-isi="moon"></button>
+    <button class="tbl-ikon musik" id="tblMusik" aria-pressed="false" aria-label="Putar musik" data-ikon-isi="music"></button>
+    <a class="tbl utama kilau nyala" id="ctaKepala" href="#contact" target="_blank" rel="noopener"><span class="teks-panjang">Let's Connect</span><span data-ikon-isi="send"></span></a>
+    <button class="tbl-ikon menu-hp" id="tblMenu" aria-label="Buka menu" aria-expanded="false" data-ikon-isi="menu"></button>
+  </div>
+</header>
+
+<main>
+<section class="dunia" id="home" aria-label="Beranda">
+  <div class="dunia-latar" id="duniaLatar"><div class="dunia-slide aktif" style="background-image:url(img/dunia-1.webp)"></div></div>
+  <div class="lapis-awan" id="awanDunia" aria-hidden="true"></div>
+  <div class="dunia-kabut" aria-hidden="true"></div>
+  <div class="panggung" id="panggung">
+    <svg class="garis-callout" id="garisCallout" aria-hidden="true"></svg>
+    <div id="calloutWadah"></div>
+    <div class="papan" id="papan" style="left:36%;top:46%"></div>
+  </div>
+
+  <div class="dunia-grid">
+    <div class="kolom kiri">
+      <div class="hero-teks" id="heroTeks">
+        <span class="hero-eyebrow" id="heroEyebrow">HEY, WELCOME ✦</span>
+        <h1 class="hero-judul" id="heroJudul">Saya membangun <span class="aksen">web app yang</span><span class="skrip">menumbuhkan bisnis.</span></h1>
+        <p class="hero-sub" id="heroSub">Developer web app berbasis Google Sheets & Apps Script: cepat dibuka di HP, rapi dikelola, dan siap menerima pesanan pelanggan Anda.</p>
+        <div class="hero-tombol">
+          <a class="tbl utama kilau nyala" href="#projects" id="ctaUtama"><span data-s="CTA_UTAMA">Jelajahi Duniaku</span> <span data-ikon-isi="plus"></span></a>
+          <a class="tbl kaca" href="#contact" id="ctaKedua" target="_blank" rel="noopener"><span data-s="CTA_KEDUA">Unduh CV</span> <span data-ikon-isi="download"></span></a>
+        </div>
+        <div class="hero-titik" id="heroTitik" aria-label="Pilih slide"></div>
+      </div>
+      <div class="kartu kaca kartu-quest" id="kartuQuest">
+        <div><div class="label pink">CURRENT QUEST <span aria-hidden="true">✦</span></div><div class="judul-q" id="questJudul">Memuat quest…</div></div>
+        <img class="av" src="img/avatar.webp" alt="" data-s-src="PROFIL_FOTO" width="56" height="56">
+        <div class="lv"><span id="lvTeks">Lv. 12</span><div class="batang"><i id="lvBatang" style="width:40%"></i></div><span id="lvPersen">40%</span></div>
+      </div>
+      <div class="kartu kaca kartu-tech"><div class="label">TECH STACK</div><div class="ubin-baris" id="techStack"></div></div>
+      <div class="kartu kaca kartu-connect"><div class="label">LET'S CONNECT</div><div class="ubin-baris" id="sosial"></div></div>
+      <div class="pil kaca pil-tagline"><span data-ikon-isi="sparkles"></span><span data-s="TAGLINE_PILL">Crafting · Coding · Creating · Growing</span></div>
+    </div>
+
+    <div class="kolom tengah">
+      <div class="pil kaca wasd" id="wasd" aria-hidden="true"><span>Gulir / pakai <b>WASD</b> untuk menjelajah</span><div class="tuts"><kbd data-k="w">W</kbd><kbd data-k="a">A</kbd><kbd data-k="s">S</kbd><kbd data-k="d">D</kbd></div></div>
+      <div class="kartu kaca kartu-peta" id="kartuPeta">
+        <div class="label" style="margin:2px 4px 8px">WORLD MAP</div>
+        <div class="peta-bingkai" id="petaBingkai"><img src="img/peta.webp" alt="Peta dunia mini" id="petaImg" loading="lazy" width="640" height="478"><div class="peta-zoom"><button type="button" data-zoom="1" aria-label="Perbesar peta">+</button><button type="button" data-zoom="-1" aria-label="Perkecil peta">−</button></div></div>
+      </div>
+    </div>
+
+    <ol class="daftar-callout" id="daftarCallout"></ol>
+
+    <div class="kolom kanan">
+      <div class="kartu kaca kartu-profil">
+        <div class="atas"><img class="av" src="img/avatar.webp" alt="Foto profil" data-s-src="PROFIL_FOTO" width="58" height="58"><div><b><span data-s="PROFIL_NAMA">Digitalandiandin</span><span data-ikon-isi="badge-check"></span></b><p data-s="PROFIL_TAGLINE">Membangun web app yang menumbuhkan bisnis.</p></div></div>
+        <div class="label" style="margin-top:14px">DAILY XP</div>
+        <div class="xp-baris"><span class="xp">XP</span><div class="batang"><i id="xpBatang" style="width:0%"></i></div><span id="xpTeks">0 / 5</span></div>
+        <div class="label" style="margin-top:14px">BADGES</div>
+        <div class="lencana-baris" id="lencanaBaris"></div>
+        <button class="lihat-semua" type="button" id="lihatLencana">VIEW ALL <span data-ikon-isi="arrow-right"></span></button>
+      </div>
+      <div class="kartu kaca kartu-vibe">
+        <div class="label pink">CURRENT VIBE</div>
+        <div class="lagu"><div class="cover" id="vibeCover"><span data-ikon-isi="music"></span></div><div><b data-s="MUSIK_JUDUL">Focus Mode</b><small><span data-s="MUSIK_SUB">lofi beats</span> · <span id="vibeStatus">jeda</span></small></div></div>
+        <div class="kontrol">
+          <button type="button" id="vibeMundur" aria-label="Mundur 10 detik" data-ikon-isi="skip-back"></button>
+          <button type="button" class="main" id="vibePutar" aria-label="Putar" data-ikon-isi="play"></button>
+          <button type="button" id="vibeMaju" aria-label="Maju 10 detik" data-ikon-isi="skip-forward"></button>
+          <div class="eq" id="vibeEq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="note"><div class="label">NOTE TO SELF</div><p data-s="STICKY_NOTE">Progress, not perfection. Kirim dengan sepenuh hati ♡</p><span data-ikon-isi="heart"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="seksi" id="about" aria-labelledby="judulAbout">
+  <div class="seksi-kepala"><span class="eyebrow">01 · ABOUT ME</span><h2 id="judulAbout" data-s="ABOUT_JUDUL">Halo, saya developer web app yang suka hal rapi & cepat</h2></div>
+  <div class="tentang kaca">
+    <div class="tentang-foto"><img src="img/avatar.webp" alt="Foto profil" data-s-src="PROFIL_FOTO" width="240" height="240" loading="lazy"></div>
+    <div class="isi"><div id="aboutIsi"></div><div class="statistik" id="aboutStat"></div>
+      <div class="baris"><a class="tbl utama kilau" href="#contact"><span data-ikon-isi="message-circle"></span> Konsultasi Gratis</a><a class="tbl" id="cvLink" href="#" target="_blank" rel="noopener" hidden><span data-ikon-isi="download"></span> <span data-s="CTA_KEDUA">Unduh CV</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="seksi" id="projects" aria-labelledby="judulProjects">
+  <div class="seksi-kepala"><span class="eyebrow">02 · PROJECTS</span><h2 id="judulProjects" data-s="PORTO_JUDUL">Hal-hal yang sudah saya bangun</h2><p data-s="PORTO_SUB">Klik kartu untuk melihat detail, galeri, dan demo.</p></div>
+  <div class="chip-baris" id="portoFilter" role="tablist" aria-label="Filter kategori"></div>
+  <div class="porto-grid" id="portoGrid"><div class="kerangka" style="height:320px"></div><div class="kerangka" style="height:320px"></div><div class="kerangka" style="height:320px"></div></div>
+</section>
+
+<section class="seksi" id="skills" aria-labelledby="judulSkills">
+  <div class="seksi-kepala"><span class="eyebrow">03 · SKILLS & SERVICES</span><h2 id="judulSkills" data-s="LAYANAN_JUDUL">Paket Web App yang Transparan</h2><p data-s="LAYANAN_SUB">Pilih paket sesuai tahap usaha Anda.</p></div>
+  <div class="promo-pita" id="promoPita" hidden></div>
+  <div class="harga-grid" id="hargaGrid"><div class="kerangka" style="height:460px"></div><div class="kerangka" style="height:460px"></div><div class="kerangka" style="height:460px"></div></div>
+  <div class="bayar-info kaca" id="bayarInfo" hidden></div>
+  <div class="alur" id="alur"></div>
+</section>
+
+<section class="seksi" id="journal" aria-labelledby="judulJournal">
+  <div class="seksi-kepala"><span class="eyebrow">04 · JOURNAL</span><h2 id="judulJournal" data-s="TESTI_JUDUL">Cerita & Ulasan Klien</h2><p data-s="TESTI_SUB">Ulasan dari klien yang sudah memberi izin untuk ditampilkan.</p></div>
+  <div class="testi-wadah">
+    <div class="testi-jalur" id="testiJalur" tabindex="0" aria-label="Daftar testimoni, geser untuk melihat lainnya"><div class="kerangka" style="height:220px;flex:0 0 32%"></div><div class="kerangka" style="height:220px;flex:0 0 32%"></div><div class="kerangka" style="height:220px;flex:0 0 32%"></div></div>
+    <div class="testi-nav"><button class="tbl-ikon kecil" id="testiKiri" aria-label="Testimoni sebelumnya" data-ikon-isi="chevron-left"></button><div class="testi-titik" id="testiTitik"></div><button class="tbl-ikon kecil" id="testiKanan" aria-label="Testimoni berikutnya" data-ikon-isi="chevron-right"></button></div>
+  </div>
+</section>
+
+<section class="seksi" id="faq" aria-labelledby="judulFaq">
+  <div class="seksi-kepala"><span class="eyebrow">FAQ</span><h2 id="judulFaq" data-s="FAQ_JUDUL">Pertanyaan yang Sering Ditanyakan</h2></div>
+  <div class="faq" id="faqDaftar"></div>
+</section>
+
+<section class="seksi" id="contact" aria-labelledby="judulContact">
+  <div class="seksi-kepala"><span class="eyebrow">05 · CONTACT</span><h2 id="judulContact" data-s="KONTAK_JUDUL">Ceritakan aplikasi impian Anda</h2><p data-s="KONTAK_SUB">Isi formulir singkat ini, lalu lanjutkan obrolan di WhatsApp.</p></div>
+  <div class="kontak">
+    <form class="kaca kuat" id="formKontak" novalidate>
+      <div class="grid-2">
+        <div class="medan"><label class="wajib" for="kNama">Nama</label><input class="masukan" id="kNama" name="nama" autocomplete="name" required maxlength="80" placeholder="Nama Anda"></div>
+        <div class="medan"><label class="wajib" for="kWa">Nomor WhatsApp</label><input class="masukan" id="kWa" name="wa" inputmode="tel" autocomplete="tel" required placeholder="0812xxxxxxxx"></div>
+      </div>
+      <div class="grid-2">
+        <div class="medan"><label for="kEmail">Email (opsional)</label><input class="masukan" id="kEmail" name="email" type="email" autocomplete="email" placeholder="nama@email.com"></div>
+        <div class="medan"><label for="kLayanan">Layanan yang diminati</label><select class="masukan" id="kLayanan" name="layanan"><option value="">Pilih paket…</option></select></div>
+      </div>
+      <div class="medan"><label for="kPesan">Ceritakan kebutuhan Anda</label><textarea class="masukan" id="kPesan" name="pesan" maxlength="1500" placeholder="Contoh: Saya butuh aplikasi kasir & laporan laba untuk 2 cabang…"></textarea></div>
+      <label class="kecil setuju"><input type="checkbox" id="kSetuju" required> <span>Saya setuju data ini dipakai untuk menghubungi saya (<button type="button" class="tautan-privasi">kebijakan privasi</button>).</span></label>
+      <button class="tbl utama kilau nyala penuh" type="submit"><span data-ikon-isi="whatsapp"></span> Kirim & Lanjut ke WhatsApp</button>
+    </form>
+    <div class="kontak-samping kaca">
+      <a class="wa-besar" id="waBesar" href="#" target="_blank" rel="noopener"><span class="lingkar"><span data-ikon-isi="whatsapp"></span></span><span>Chat langsung di WhatsApp<small id="waNomorTampil">Balasan cepat di jam kerja</small></span></a>
+      <div><div class="label">Ikuti & hubungi</div><div class="ubin-baris" id="sosial2"></div></div>
+      <a class="tbl penuh" href="klien.html"><span data-ikon-isi="receipt"></span> Area Klien: tagihan & kwitansi</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="kaki">
+  <div><b class="logo" style="font-size:22px" data-s="BRAND">Digitalandiandin</b><div class="kecil" data-s="FOOTER_TEKS"></div><div class="kecil">© <span id="tahun">2026</span> · <span data-s="TAGLINE_PILL"></span></div></div>
+  <nav aria-label="Tautan kaki"><a href="klien.html">Area Klien</a><button type="button" class="tautan tautan-privasi">Kebijakan Privasi</button><a href="#faq">FAQ</a><a href="#contact">Kontak</a><a href="admin.html" rel="nofollow">Masuk Admin</a></nav>
+</footer>
+
+<div class="apung-wadah">
+  <button class="apung-cs" id="tblCs" type="button" aria-label="Chat dengan asisten AI" hidden><span data-ikon-isi="bot"></span><span class="apung-tip">Tanya asisten AI</span><span class="apung-titik" aria-hidden="true"></span></button>
+  <a class="apung-wa" id="apungWa" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><span data-ikon-isi="whatsapp"></span><span class="apung-tip">Chat WhatsApp</span></a>
+</div>
+<button class="tbl-kupu" id="tblKupu" type="button" aria-pressed="true" aria-label="Kupu-kupu: nyala/mati" title="Kupu-kupu">🦋</button>
+<audio id="audioVibe" preload="none" loop></audio>
+</body>
+</html>
