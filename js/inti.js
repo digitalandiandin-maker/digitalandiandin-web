@@ -29,7 +29,7 @@
   /* ------------------------------- Klien API ------------------------------- */
   var BACA = {};
   function aksiBaca(daftar) { daftar.split(/\s+/).forEach(function (a) { if (a) BACA[a] = 1; }); }
-  aksiBaca('pub.boot kwitansi.verify auth.boot dash.data konten.get data.list leads.list klien.list pesanan.list tagihan.list bayar.list kwitansi.data klien.saya notif.queue wa.blastList crm.list crm.stats log.list pengguna.list cs.riwayat ai.list ai.katalog ai.model notif.config crm.detail crm.export cs.pengetahuan sistem.info wa.audience wa.device bayar.bukti migrasi.baca crm.stats');
+  aksiBaca('pub.boot kwitansi.verify auth.boot dash.data konten.get data.list leads.list klien.list pesanan.list tagihan.list bayar.list kwitansi.data klien.saya notif.queue wa.blastList crm.list crm.stats log.list pengguna.list cs.riwayat ai.list ai.katalog ai.model notif.config crm.detail crm.export cs.pengetahuan sistem.info wa.audience wa.device bayar.bukti migrasi.baca crm.stats auth.config');
   function ApiError(code, message, fields) { this.code = code || 'SERVER'; this.message = message || 'Terjadi kesalahan.'; this.fields = fields || null; }
   ApiError.prototype = Object.create(Error.prototype);
 

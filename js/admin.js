@@ -147,21 +147,58 @@
       (pesan ? '<div class="lencana warn" style="justify-self:center">' + esc(pesan) + '</div>' : '') +
       '<div class="medan"><label for="email">Email</label><input class="masukan" id="email" type="text" autocomplete="username" required placeholder="email@contoh.com"></div>' +
       '<div class="medan"><label for="sandi">Kata sandi</label><input class="masukan" id="sandi" type="password" autocomplete="current-password" required></div>' +
-      '<button class="tbl utama kilau nyala penuh" type="submit">' + ic('key-round') + ' Masuk</button><p class="catatan">Lupa sandi? Owner bisa mereset dari menu Data & Sistem. Akses darurat: email <b>darurat</b> + sandi dari log setup.</p><a class="kembali" href="index.html">' + ic('arrow-left', 'kecil') + ' Ke situs publik</a></form></div>';
+      '<button class="tbl utama kilau nyala penuh" type="submit">' + ic('key-round') + ' Masuk</button><div class="g-masuk" id="gMasuk" hidden><span class="pemisah">atau</span><div id="gTombol"></div></div><p class="catatan">Lupa sandi? Owner bisa mereset dari menu Data & Sistem. Akses darurat: email <b>darurat</b> + sandi dari log setup.</p><a class="kembali" href="index.html">' + ic('arrow-left', 'kecil') + ' Ke situs publik</a></form></div>';
     I.API.hangatkan('admin');
     $('#fMasuk').onsubmit = function (e) {
       e.preventDefault();
       var btn = e.target.querySelector('[type=submit]');
-      UI.sibuk(btn, function () { return T('auth.login', { email: $('#email').value.trim(), sandi: $('#sandi').value, appUrl: location.href }, { lengkap: true, sesudah: [['auth.boot', {}], ['dash.data', {}]] }); }).then(function (res) {
-        I.Data.hapusSemua();
-        I.Sesi.simpan(res.data.token, res.data.me);
-        var b = res.sesudah && res.sesudah[0], d = res.sesudah && res.sesudah[1];
-        if (d && d.ok) I.Data.c[I.Data.kunci('dash.data', {})] = { d: d.data, t: Date.now(), h: I.hashData(d.data) };
-        if (b && b.ok) terapkanBoot(b.data); else return I.API.panggil('auth.boot', {}).then(terapkanBoot);
-        if (res.data.wajibGanti) gantiSandi(true);
-      }, UI.galat);
+      UI.sibuk(btn, function () { return T('auth.login', { email: $('#email').value.trim(), sandi: $('#sandi').value, appUrl: location.href }, { lengkap: true, sesudah: [['auth.boot', {}], ['dash.data', {}]] }); }).then(selesaiMasuk, UI.galat);
     };
     if (!I.API.siap()) UI.toast('Konfigurasi belum lengkap: isi GAS_API_URL di js/config.js.', 'warn');
+    pasangGoogle();
+  }
+  /** Login + boot + dasbor sudah datang dalam 1 balasan (_sesudah). */
+  function selesaiMasuk(res) {
+    I.Data.hapusSemua();
+    I.Sesi.simpan(res.data.token, res.data.me);
+    var b = res.sesudah && res.sesudah[0], d = res.sesudah && res.sesudah[1];
+    if (d && d.ok) I.Data.c[I.Data.kunci('dash.data', {})] = { d: d.data, t: Date.now(), h: I.hashData(d.data) };
+    if (b && b.ok) terapkanBoot(b.data); else return I.API.panggil('auth.boot', {}).then(terapkanBoot);
+    if (res.data.wajibGanti) gantiSandi(true);
+  }
+
+  /* ---------- Masuk dengan Google (Google Identity Services). Tampil hanya bila Owner sudah mengisi Client ID. */
+  var KUNCI_GCID = 'da_adm_gcid';
+  function pasangGoogle() {
+    var lama = ''; try { lama = localStorage.getItem(KUNCI_GCID) || ''; } catch (e) { }
+    if (lama) tampilkanGoogle(lama);                                   // tombol langsung tampil, tanpa menunggu server
+    if (!I.API.siap()) return;
+    I.API.panggil('auth.config', {}, { diam: true }).then(function (c) {
+      var cid = (c && c.googleClientId) || '';
+      try { if (cid) localStorage.setItem(KUNCI_GCID, cid); else localStorage.removeItem(KUNCI_GCID); } catch (e) { }
+      if (cid && cid !== lama) tampilkanGoogle(cid);
+      if (!cid && $('#gMasuk')) $('#gMasuk').hidden = true;
+    }).catch(function () { });
+  }
+  var gcidAktif = '', gLebar = 0;
+  window.addEventListener('resize', I.debounce(function () {       // HP diputar / jendela diubah: gambar ulang tombol agar pas lebar kartu
+    var t = $('#gTombol'); if (gcidAktif && t && Math.abs((t.clientWidth || 0) - gLebar) > 24) tampilkanGoogle(gcidAktif);
+  }, 250));
+  function tampilkanGoogle(cid) {
+    if (!$('#gMasuk')) return;
+    gcidAktif = cid;
+    I.Berkas.muatSkrip('https://accounts.google.com/gsi/client').then(function () {
+      var w = $('#gMasuk'), t = $('#gTombol');
+      if (!w || !window.google || !google.accounts || !google.accounts.id) return;
+      google.accounts.id.initialize({ client_id: cid, callback: masukGoogle, ux_mode: 'popup', auto_select: false, cancel_on_tap_outside: true });
+      w.hidden = false; t.innerHTML = ''; gLebar = t.clientWidth || 300;
+      google.accounts.id.renderButton(t, { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'left', locale: 'id', width: Math.max(200, Math.min(360, gLebar)) });
+    }).catch(function () { /* Google tidak terjangkau: form sandi tetap bisa dipakai */ });
+  }
+  function masukGoogle(r) {
+    var t = $('#gTombol'); if (t) t.classList.add('sibuk');
+    T('auth.google', { kredensial: r && r.credential, appUrl: location.href }, { lengkap: true, sesudah: [['auth.boot', {}], ['dash.data', {}]] })
+      .then(selesaiMasuk, function (e) { if (t) t.classList.remove('sibuk'); UI.galat(e); });
   }
   function terapkanBoot(b) {
     BOOT = b; I.Sesi.simpanBoot(b);

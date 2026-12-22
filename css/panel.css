@@ -189,3 +189,13 @@ table.tabel { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   .tabel.kartu-hp td.aksi { padding-top: 8px; }
   .tabel-wrap:has(.kartu-hp) { overflow: visible; }
 }
+
+/* Masuk dengan Google */
+.g-masuk { display: grid; gap: 12px; justify-items: center; width: 100%; min-width: 0; }
+.g-masuk .pemisah { display: flex; align-items: center; gap: 10px; width: 100%; font-size: 12.5px; color: var(--tinta-3); }
+.g-masuk .pemisah::before, .g-masuk .pemisah::after { content: ""; flex: 1; height: 1px; background: #EBDCE8; }
+#gTombol { width: 100%; min-width: 0; min-height: 44px; display: flex; justify-content: center; overflow: hidden; }
+#gTombol.sibuk { opacity: .5; pointer-events: none; }
+.kode-salin { display: flex; gap: 8px; align-items: center; background: #2D1F3D; color: #FFF4FA; border-radius: 12px; padding: 8px 8px 8px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
+.kode-salin code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; background: none; color: inherit; padding: 0; }
+.kode-salin .tbl { flex: none; }

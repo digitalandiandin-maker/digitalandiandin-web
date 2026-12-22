@@ -1,4 +1,4 @@
-# Panduan Instalasi Digitalandiandin v1.0.0
+# Panduan Instalasi Digitalandiandin v1.0.1
 
 Web app portofolio & layanan digital: landing page publik bertema dunia pastel, **Area Klien** (tagihan, unggah bukti, kwitansi PDF ber-QR), dan **Panel Admin** (Studio Konten, Kelola Data, Leads, Klien & Pesanan, Tagihan, CRM, WhatsApp, CS AI, Migrasi).
 
@@ -66,13 +66,13 @@ Berkas backend **tidak** ada di ZIP. Ada 9 berkas yang diserahkan terpisah: `app
 
 ## Tahap B — Frontend (GitHub Pages)
 
-1. Ekstrak `digitalandiandin-web-v1.0.0.zip`. Folder `digitalandiandin-web` adalah **folder kerja Anda**. Di dalamnya langsung ada `index.html`. Jangan masuk lebih dalam, jangan naik satu level.
+1. Ekstrak `digitalandiandin-web-v1.0.1.zip`. Folder `digitalandiandin-web` adalah **folder kerja Anda**. Di dalamnya langsung ada `index.html`. Jangan masuk lebih dalam, jangan naik satu level.
 2. Buka `js/config.js` dengan Notepad dan ganti URL contoh dengan URL `/exec` Anda:
    ```js
    window.CONFIG = Object.assign({
      GAS_API_URL: 'https://script.google.com/macros/s/XXXX/exec',
      APP_NAMA: 'Digitalandiandin',
-     VERSI: '1.0.0'
+     VERSI: '1.0.1'
    }, window.CONFIG || {});
    ```
 3. Pasang Git (<https://git-scm.com/download/win>), lalu jalankan sekali:
@@ -85,7 +85,7 @@ Berkas backend **tidak** ada di ZIP. Ada 9 berkas yang diserahkan terpisah: `app
    ```
    git init
    git add .
-   git commit -m "Digitalandiandin v1.0.0"
+   git commit -m "Digitalandiandin v1.0.1"
    git branch -M main
    git remote add origin https://github.com/USERNAME/digitalandiandin.git
    git push -u origin main
@@ -109,7 +109,7 @@ Untuk memperbarui situs, jalankan `git add .` → `git commit -m "…"` → `git
 ## Tahap C — Masuk pertama & setelan awal
 
 1. Buka **admin.html**. Masuk dengan email Owner dan sandi dari log, lalu **ganti sandi** saat diminta.
-   - Bila perlu, masuk dengan email `darurat` dan sandi darurat.
+   - Bila perlu, masuk dengan email `darurat` dan sandi darurat. Setelah Client ID dipasang (lihat **Masuk dengan Google**), Anda juga bisa masuk dengan akun Google.
    - Login pertama otomatis mencatat alamat situs (`APP_URL`) untuk tautan di WA, email, dan QR kwitansi.
 2. Buka **Studio Konten**:
    - isi nama brand, nomor WhatsApp, tagline, foto profil, CV, dan musik;
@@ -152,6 +152,34 @@ Untuk memperbarui situs, jalankan `git add .` → `git commit -m "…"` → `git
    4. **Tagihan & Pembayaran → Terbitkan** (pola DP 50% / lunas / 3 termin).
    5. Klien masuk di **klien.html** dengan no. pesanan atau no. WA, mencentang beberapa tagihan, lalu mengunggah **satu bukti transfer**.
    6. Admin membuka **Verifikasi** dan memilih Terima. Kwitansi `KW-2026-000001` terbit. Klien mengunduh PDF ber-QR, dan QR membuka halaman cek keaslian.
+
+---
+
+## Masuk dengan Google (opsional)
+
+Admin dan CS bisa masuk dengan tombol **Masuk dengan Google**, tanpa mengetik sandi. Yang diizinkan hanya email yang sudah terdaftar dan aktif di **Data & Sistem → Pengguna & peran**. Akun Google lain ditolak.
+
+1. Buka <https://console.cloud.google.com/projectcreate> dengan akun yang sama, buat proyek **Digitalandiandin**, dan pastikan proyek itu terpilih.
+2. Buka **Google Auth Platform → Branding → Get started**:
+   - **App name**: Digitalandiandin;
+   - **User support email**: email Anda;
+   - **Audience**: External;
+   - **Contact information**: email Anda;
+   - lalu **Create**.
+
+   Setelah itu buka **Audience → Publish app**.
+3. Buka **Clients → Create client**:
+   - **Application type**: Web application.
+   - **Authorized JavaScript origins**: tempel **domain saja**, misalnya `https://USERNAME.github.io`. Jangan sertakan `/digitalandiandin-web` dan jangan beri garis miring di akhir. Alamat yang tepat bisa disalin di panel: **Data & Sistem → Keamanan**.
+   - **Authorized redirect URIs**: kosongkan.
+   - Klik **Create**, lalu salin **Client ID** (berakhiran `.apps.googleusercontent.com`).
+4. Di panel admin, buka **Data & Sistem → Keamanan**, tempel Client ID, lalu klik **Simpan Client ID**. Client ID disimpan di Script Properties.
+5. Keluar, lalu buka lagi `admin.html`. Tombol **Login dengan Google** muncul di bawah form sandi. Owner bisa langsung memakainya dengan Gmail yang sama dengan pemilik Apps Script.
+
+Catatan:
+- Perubahan origin di Google bisa butuh 5 menit sampai beberapa jam sebelum berlaku.
+- Form email + sandi dan akses darurat tetap bisa dipakai.
+- Untuk mematikan, buka **Keamanan → Matikan login Google**.
 
 ---
 
@@ -202,6 +230,9 @@ Spreadsheet lama harus bisa dibuka oleh akun pemilik Apps Script.
 | CS menjawab "belum bisa menjawab" | Belum ada kunci AI atau semua penyedia gagal. Isi kunci di **CS AI**, lalu tambah info di tab **Pengetahuan**. |
 | Gambar dari Drive tidak tampil | Unggah lewat tombol unggah di panel (otomatis dibagikan), atau atur berkas Drive ke "Siapa saja yang memiliki link". |
 | Edit langsung di Sheets belum terlihat | Cache diperbarui paling lama 1 jam. Untuk seketika, jalankan `bersihkanCache` atau klik tombol ↻ di panel. |
+| Tombol Google tidak muncul di halaman masuk | Client ID belum disimpan di **Data & Sistem → Keamanan**, atau browser masih memuat versi lama (tekan **Ctrl+Shift+R**). |
+| Muncul error `origin_mismatch` / "no registered origin" di jendela Google | Domain situs belum ada di **Authorized JavaScript origins**. Isinya harus domain saja (`https://USERNAME.github.io`), lalu tunggu beberapa menit. |
+| "Akun Google … belum terdaftar sebagai pengguna panel" | Tambahkan email itu di **Data & Sistem → Pengguna & peran**, atau masuk dengan akun Google yang emailnya sudah terdaftar. |
 | "Terlalu banyak percobaan" saat login | Terkunci 15 menit setelah 5 kali salah. Owner bisa menunggu atau menjalankan `resetSandiOwner` / `resetAksesDarurat`. |
 
 ---
@@ -210,6 +241,12 @@ Spreadsheet lama harus bisa dibuka oleh akun pemilik Apps Script.
 
 - Semua rahasia hanya ada di **Script Properties**, tidak di kode, Sheets, atau frontend. Rahasia itu meliputi secret sesi, secret QR, hash sandi darurat, token Fonnte, dan kunci AI. Jangan menambah editor proyek Apps Script sembarangan.
 - Sandi disimpan sebagai hash + salt (300 iterasi HMAC). Login dikunci 15 menit setelah 5 kali salah.
+- Login Google diverifikasi di server. Server memeriksa:
+  - token Google asli;
+  - token dibuat untuk Client ID aplikasi ini;
+  - email Google sudah terverifikasi;
+  - token belum kedaluwarsa;
+  - email terdaftar sebagai pengguna aktif.
 - Kuota akun Google gratis:
   - email ±100 per hari;
   - UrlFetch ±20.000 per hari;

@@ -23,7 +23,7 @@ Ini adalah frontend statis yang di-host di GitHub Pages. Backend-nya berjalan di
   - CRM;
   - WhatsApp (Fonnte);
   - CS AI;
-  - Data & Sistem (migrasi, pengguna, log, cadangan).
+  - Data & Sistem (migrasi, pengguna, keamanan & Masuk dengan Google, log, cadangan).
 
 **Satu-satunya isian yang perlu diubah adalah `js/config.js`**, yaitu URL Web App Apps Script yang berakhiran `/exec`. Tidak ada rahasia di frontend.
 

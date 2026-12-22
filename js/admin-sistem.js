@@ -58,7 +58,8 @@
     muat: function (ctx) { var t = (ctx.h && ctx.h.tab) || 'migrasi'; return t === 'pengguna' ? [['pengguna.list', {}]] : t === 'log' ? [['log.list', {}]] : []; },
     render: function (ctx) {
       var tab = ctx.h.tab || 'migrasi';
-      var tabs = tabBaris([['migrasi', 'Migrasi data lama', 'archive'], ['pengguna', 'Pengguna & peran', 'users'], ['log', 'Log aktivitas', 'history'], ['info', 'Sistem & cadangan', 'shield-check']], tab);
+      var tabs = tabBaris([['migrasi', 'Migrasi data lama', 'archive'], ['pengguna', 'Pengguna & peran', 'users'], ['log', 'Log aktivitas', 'history'], ['keamanan', 'Keamanan', 'lock'], ['info', 'Sistem & cadangan', 'database']], tab);
+      if (tab === 'keamanan') return T('sistem.info', {}, { tanpaEpoch: true }).then(function (s) { ctx.el.innerHTML = tabs + halKeamanan(s); ikatTab(ctx); pasangKeamanan(ctx, s); });
       if (tab === 'info') return T('sistem.info', {}, { tanpaEpoch: true }).then(function (s) {
         ctx.el.innerHTML = tabs + '<div class="dua-kolom"><div class="pk"><div class="pk-kepala"><h2>' + ic('database') + ' Lingkungan</h2></div><div style="display:grid;gap:10px;font-size:14px"><div class="baris antara"><span>Versi backend</span><b>' + esc(s.versi) + '</b></div><div class="baris antara"><span>Database</span><a href="' + esc(s.spreadsheet) + '" target="_blank" rel="noopener">Buka Google Sheets ' + ic('external-link', 'kecil') + '</a></div><div class="baris antara"><span>Folder Drive</span><a href="' + esc(s.folder) + '" target="_blank" rel="noopener">Buka folder ' + ic('external-link', 'kecil') + '</a></div><div class="baris antara"><span>Alamat situs (APP_URL)</span><b class="kecil">' + esc(s.appUrl || 'belum terisi') + '</b></div><div class="baris antara"><span>Trigger</span><span>' + (s.trigger.length ? s.trigger.map(function (t) { return '<span class="lencana ok">' + esc(t) + '</span>'; }).join(' ') : '<span class="lencana bad">tidak ada</span>') + '</span></div><div class="baris antara"><span>Sisa kuota email</span><b>' + s.kuotaEmail + '</b></div><div class="baris antara"><span>Cadangan terakhir</span><b>' + esc(s.backupTerakhir) + '</b></div></div></div>' +
           '<div class="pk"><div class="pk-kepala"><h2>' + ic('zap') + ' Tindakan</h2></div><div style="display:grid;gap:10px"><button class="tbl" id="sCache">' + ic('refresh-cw') + ' Bersihkan cache (setelah edit langsung di Sheets)</button><button class="tbl" id="sBackup">' + ic('archive') + ' Buat cadangan sekarang</button><p class="kecil">Cadangan otomatis tiap Minggu dini hari (8 terbaru disimpan di folder Backup). Rahasia (token, sandi) tidak ada di spreadsheet — tersimpan di Script Properties.</p></div></div></div>';
@@ -94,6 +95,36 @@
       });
     }
   });
+
+  /* ---------- Keamanan: Masuk dengan Google (Client ID dari Google Auth Platform) */
+  function halKeamanan(s) {
+    var cid = s.googleClientId || '', asal = location.origin, owner = (A.boot() || {}).me || {};
+    return '<div class="dua-kolom"><div class="pk"><div class="pk-kepala"><h2>' + ic('lock') + ' Masuk dengan Google</h2>' + (cid ? '<span class="lencana ok">aktif</span>' : '<span class="lencana">belum aktif</span>') + '</div>' +
+      '<p class="kecil" style="margin:0 0 12px">Tempel <b>Client ID</b> dari Google Auth Platform → <b>Clients</b>. Setelah disimpan, halaman masuk admin menampilkan tombol <b>Masuk dengan Google</b>. Hanya email yang terdaftar di tab <b>Pengguna & peran</b> (status aktif) yang bisa masuk; akun Google lain ditolak.</p>' +
+      '<div class="medan"><label for="kCid">Client ID</label><input class="masukan mono" id="kCid" autocomplete="off" spellcheck="false" placeholder="1234567890-abc123….apps.googleusercontent.com" value="' + esc(cid) + '"><span class="bantu">Client ID bukan rahasia (memang dipakai tombol Google di browser). Disimpan di Script Properties, bukan di kode.</span></div>' +
+      '<div class="baris"><button class="tbl utama kilau" id="kSimpan">' + ic('check') + ' Simpan Client ID</button>' + (cid ? '<button class="tbl bahaya kecil" id="kHapus">' + ic('x') + ' Matikan login Google</button>' : '') + '</div></div>' +
+      '<div class="pk"><div class="pk-kepala"><h2>' + ic('info') + ' Isian di Google Auth Platform</h2></div>' +
+      '<p class="kecil" style="margin:0 0 6px"><b>Authorized JavaScript origins</b> → <b>+ Add URI</b> → tempel alamat ini (hanya domain: tanpa <code>' + esc(location.pathname) + '</code> dan tanpa garis miring di akhir):</p>' +
+      '<div class="kode-salin"><code id="kAsal">' + esc(asal) + '</code><button class="tbl kecil" data-salin="' + esc(asal) + '">' + ic('copy') + ' Salin</button></div>' +
+      '<ul class="kecil" style="margin:12px 0 0;padding-left:18px;line-height:1.8"><li><b>Application type</b>: Web application.</li><li><b>Authorized redirect URIs</b>: kosongkan.</li><li><b>Audience</b>: klik <b>Publish app</b> agar semua akun Google bisa memakai tombol (yang boleh masuk tetap dibatasi daftar pengguna).</li><li>Perubahan origin di Google bisa butuh 5 menit sampai beberapa jam sebelum berlaku.</li><li>Masuk sebagai <b>' + esc(owner.email || 'Owner') + '</b> dengan Google memakai akun Gmail yang sama.</li></ul>' +
+      '<div class="baris" style="margin-top:12px"><a class="tbl kecil" href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">' + ic('external-link') + ' Buka Google Auth Platform</a></div></div></div>' +
+      '<div class="pk" style="margin-top:16px"><div class="pk-kepala"><h2>' + ic('shield-check') + ' Perlindungan yang sudah aktif</h2></div><ul class="kecil" style="margin:0;padding-left:18px;line-height:1.9"><li>Kata sandi disimpan sebagai hash + salt, tidak bisa dibaca siapa pun.</li><li>5 kali salah sandi → akun dikunci 15 menit.</li><li>Sesi berlaku 12 jam dan diperpanjang otomatis selama dipakai.</li><li>Token Fonnte, kunci AI, dan rahasia sesi hanya ada di Script Properties.</li><li>Setiap login (sandi, Google, darurat) tercatat di tab Log aktivitas.</li><li>Curiga akun dipakai orang lain? Menu akun (ikon roda gigi di kiri bawah) → <b>Keluar dari semua perangkat lain</b>.</li></ul></div>';
+  }
+  function pasangKeamanan(ctx, s) {
+    var el = ctx.el;
+    el.addEventListener('click', function (e) { var b = e.target.closest('[data-salin]'); if (b) UI.salin(b.getAttribute('data-salin')); });
+    $('#kSimpan', el).onclick = function (e) {
+      var v = $('#kCid', el).value.trim();
+      if (!/\.apps\.googleusercontent\.com$/.test(v)) { UI.toast('Client ID harus berakhiran .apps.googleusercontent.com', 'warn'); $('#kCid', el).focus(); return; }
+      UI.sibuk(e.currentTarget, function () { return T('keamanan.simpan', { googleClientId: v }, { lengkap: true }); }).then(function (r) { try { localStorage.setItem('da_adm_gcid', v); } catch (x) { } UI.toast(r.message, 'ok'); A.Router.muatUlang(); }, UI.galat);
+    };
+    var h = $('#kHapus', el); if (h) h.onclick = function (e) {
+      var btn = e.currentTarget;
+      UI.konfirmasi('Matikan login Google? Pengguna tetap bisa masuk dengan email + kata sandi.', { bahaya: true, ok: 'Matikan' }).then(function (y) {
+        if (y) UI.sibuk(btn, function () { return T('keamanan.simpan', { googleClientId: '__HAPUS__' }, { lengkap: true }); }).then(function (r) { try { localStorage.removeItem('da_adm_gcid'); } catch (x) { } UI.toast(r.message, 'ok'); A.Router.muatUlang(); }, UI.galat);
+      });
+    };
+  }
 
   var TARGET_LABEL = { '': '— Lewati —', Leads: 'Leads', Klien: 'Klien', Portofolio: 'Portofolio', Layanan: 'Produk & Layanan', Testimoni: 'Testimoni', Faq: 'FAQ', CRM_Kontak: 'CRM Kontak' };
   function halMigrasi() {
