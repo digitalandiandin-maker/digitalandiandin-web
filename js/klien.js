@@ -2,6 +2,15 @@
    riwayat pembayaran & unduh kwitansi PDF ber-QR. Login → dasbor dalam 1 panggilan (_sesudah). */
 (function () {
   'use strict';
+  /** Tahap pengerjaan (dari pengaturan ALUR) sebagai langkah bertanda: selesai ✓, sedang berjalan, berikutnya. */
+  function tahapHtml(tahap, x) {
+    if (!tahap || !tahap.length || x.status === 'Batal' || x.tahapIdx == null) return '';
+    var kini = x.status === 'Selesai' ? tahap.length : x.tahapIdx;
+    return '<ol class="tahap-klien" aria-label="Tahap pengerjaan">' + tahap.map(function (t, i) {
+      var st = i < kini ? 'ok' : i === kini ? 'kini' : '';
+      return '<li class="' + st + '"' + (st === 'kini' ? ' aria-current="step"' : '') + '><span class="titik">' + (st === 'ok' ? ic('check', 'kecil') : i + 1) + '</span><span class="nama">' + I.esc(t) + '</span></li>';
+    }).join('') + '</ol>';
+  }
   var I = window.Inti, esc = I.esc, rp = I.rp, app, D = null, pilih = {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   function lencana(st) { var m = { 'Lunas': 'ok', 'Gratis': 'ok', 'Terverifikasi': 'ok', 'Menunggu Verifikasi': 'warn', 'Menunggu': 'warn', 'Belum Bayar': 'pink', 'Terlambat': 'bad', 'Ditolak': 'bad', 'Dikerjakan': 'info', 'Baru': 'ungu', 'Selesai': 'ok', 'Batal': '' }; return '<span class="lencana ' + (m[st] || '') + '">' + esc(st) + '</span>'; }
@@ -44,7 +53,7 @@
       '<div class="pk" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><div class="label pink">SELAMAT DATANG</div><h1 style="font-size:24px;margin-top:4px">Halo, ' + esc(p.nama) + ' 👋</h1><p class="kecil">' + esc(p.instansi || '') + (p.wa ? ' · ' + esc(p.wa) : '') + '</p></div>' +
       '<div class="baris"><div class="kpi pk" style="padding:12px 16px"><span class="ket">Tagihan belum dibayar</span><span class="nilai" style="font-size:20px">' + rp(totalBelum) + '</span></div>' + (belum.length ? '<button class="tbl utama kilau nyala" id="tBayarSemua">' + ic('upload') + ' Bayar & unggah bukti</button>' : '') + '</div></div>' +
       '<div class="pk"><div class="pk-kepala"><h2>' + ic('rocket') + ' Progres proyek</h2></div>' + (d.pesanan.length ? '<div class="grid-2">' + d.pesanan.map(function (x) {
-        return '<div class="kaca kartu-pesanan" style="padding:16px"><div class="baris antara"><span class="no">' + esc(x.noPesanan) + '</span>' + lencana(x.status) + '</div><b style="font-size:16px">' + esc(x.judul) + '</b><span class="kecil">' + esc(x.layanan || '') + (x.target ? ' · Target ' + I.tgl(x.target) : '') + '</span><div class="baris antara kecil"><span>Progres</span><b>' + x.progres + '%</b></div><div class="batang-besar"><i style="width:' + x.progres + '%"></i></div></div>';
+        return '<div class="kaca kartu-pesanan" style="padding:16px"><div class="baris antara"><span class="no">' + esc(x.noPesanan) + '</span>' + lencana(x.status) + '</div><b style="font-size:16px">' + esc(x.judul) + '</b><span class="kecil">' + esc(x.layanan || '') + (x.target ? ' · Target ' + I.tgl(x.target) : '') + '</span><div class="baris antara kecil"><span>Progres</span><b>' + x.progres + '%</b></div><div class="batang-besar"><i style="width:' + x.progres + '%"></i></div>' + tahapHtml(d.tahap, x) + '</div>';
       }).join('') + '</div>' : I.UI.kosong('Belum ada pesanan', 'Pesanan Anda akan tampil di sini.')) + '</div>' +
       '<div class="pk"><div class="pk-kepala"><h2>' + ic('receipt') + ' Tagihan</h2><span class="kecil">Centang beberapa tagihan untuk dibayar dengan 1 bukti transfer.</span></div>' +
       (d.tagihan.length ? '<div class="tabel-wrap"><table class="tabel kartu-hp ada-cek"><thead><tr><th></th><th>No. Tagihan</th><th>Uraian</th><th>Jumlah</th><th>Jatuh tempo</th><th>Status</th></tr></thead><tbody>' + d.tagihan.map(function (t) {

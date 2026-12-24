@@ -1,6 +1,6 @@
-# Panduan Instalasi Digitalandiandin v1.0.2
+# Panduan Instalasi Digitalandiandin v1.0.3
 
-Web app portofolio & layanan digital: landing page publik bertema dunia pastel, **Area Klien** (tagihan, unggah bukti, kwitansi PDF ber-QR), dan **Panel Admin** (Studio Konten, Kelola Data, Leads, Klien & Pesanan, Tagihan, CRM, WhatsApp, CS AI, Migrasi).
+Web app portofolio & layanan digital: landing page publik bertema dunia pastel, **Area Klien** (tagihan, unggah bukti, kwitansi PDF ber-QR), dan **Panel Admin** (Studio Konten, Kelola Data, Leads, Pipeline Pesanan, Klien & Pesanan, Tagihan, Laporan & Keuangan, CRM, WhatsApp, CS AI, Migrasi, pencarian global).
 
 | Bagian | Teknologi | Tempat |
 |---|---|---|
@@ -24,7 +24,7 @@ digitalandiandin-web/           ← folder ini yang dikirim ke GitHub (root repo
 └── PANDUAN-INSTALASI.md        (berkas ini)
 ```
 
-Berkas backend **tidak** ada di ZIP. Ada 9 berkas yang diserahkan terpisah: `appsscript.json`, `Kode.gs`, `Konten.gs`, `Tagihan.gs`, `Notifikasi.gs`, `CRM.gs`, `AI.gs`, `Migrasi.gs`, `Setup.gs`.
+Berkas backend **tidak** ada di ZIP. Ada 10 berkas yang diserahkan terpisah: `appsscript.json`, `Kode.gs`, `Konten.gs`, `Tagihan.gs`, `Notifikasi.gs`, `CRM.gs`, `AI.gs`, `Migrasi.gs`, `Setup.gs`, `Laporan.gs`.
 
 ---
 
@@ -32,10 +32,10 @@ Berkas backend **tidak** ada di ZIP. Ada 9 berkas yang diserahkan terpisah: `app
 
 1. Masuk ke Google dengan **akun yang akan menjadi pemilik** aplikasi, lalu buka <https://script.google.com/home/projects/create>. Ganti nama proyek menjadi **Digitalandiandin Backend**.
 2. Klik **⚙ Setelan proyek** dan centang **Tampilkan file manifes "appsscript.json" di editor**.
-3. Tempel 9 berkas backend:
+3. Tempel 10 berkas backend:
    - `appsscript.json` sudah ada. Ganti seluruh isinya.
    - `Kode.gs` bawaan diganti isinya. Di Apps Script berbahasa Inggris berkas ini bernama `Code.gs`; ubah namanya menjadi `Kode` lewat **⋮ → Ganti nama**.
-   - Untuk 7 berkas lain, klik **+ → Skrip**, isi nama tanpa `.gs`, tempel isinya, lalu **Ctrl+S**.
+   - Untuk 8 berkas lain, klik **+ → Skrip**, isi nama tanpa `.gs`, tempel isinya, lalu **Ctrl+S**.
 4. Pilih fungsi **`setupAppEnvironment`** (di `Setup.gs`) lalu klik **▷ Jalankan**.
    - Saat muncul **Tinjau izin**, pilih akun Anda. Di layar **Google belum memverifikasi aplikasi ini**, klik **Lanjutan → Buka … (tidak aman) → Izinkan**.
    - Tunggu sampai log menulis **Setup selesai**.
@@ -66,13 +66,13 @@ Berkas backend **tidak** ada di ZIP. Ada 9 berkas yang diserahkan terpisah: `app
 
 ## Tahap B — Frontend (GitHub Pages)
 
-1. Ekstrak `digitalandiandin-web-v1.0.2.zip`. Folder `digitalandiandin-web` adalah **folder kerja Anda**. Di dalamnya langsung ada `index.html`. Jangan masuk lebih dalam, jangan naik satu level.
+1. Ekstrak `digitalandiandin-web-v1.0.3.zip`. Folder `digitalandiandin-web` adalah **folder kerja Anda**. Di dalamnya langsung ada `index.html`. Jangan masuk lebih dalam, jangan naik satu level.
 2. Buka `js/config.js` dengan Notepad dan ganti URL contoh dengan URL `/exec` Anda:
    ```js
    window.CONFIG = Object.assign({
      GAS_API_URL: 'https://script.google.com/macros/s/XXXX/exec',
      APP_NAMA: 'Digitalandiandin',
-     VERSI: '1.0.2'
+     VERSI: '1.0.3'
    }, window.CONFIG || {});
    ```
 3. Pasang Git (<https://git-scm.com/download/win>), lalu jalankan sekali:
@@ -85,7 +85,7 @@ Berkas backend **tidak** ada di ZIP. Ada 9 berkas yang diserahkan terpisah: `app
    ```
    git init
    git add .
-   git commit -m "Digitalandiandin v1.0.2"
+   git commit -m "Digitalandiandin v1.0.3"
    git branch -M main
    git remote add origin https://github.com/USERNAME/digitalandiandin.git
    git push -u origin main
@@ -158,6 +158,30 @@ Untuk memperbarui situs, jalankan `git add .` → `git commit -m "…"` → `git
 
 ---
 
+## Yang baru di v1.0.3 (panel admin)
+
+| Fitur | Isinya | Siapa |
+|---|---|---|
+| **Pipeline Pesanan** | Papan Kanban per tahap kerja (nama tahap = pengaturan `ALUR`: Diskusi → Rencana → Kode → Uji → Serah Terima) + kolom Selesai. Seret kartu dengan mouse, atau pakai tombol ‹ › (HP & keyboard). Status & progres ikut menyesuaikan (5 tahap: 10–30–50–70–90 %, Selesai 100 %), dan klien dikabari lewat notifikasi "Status/progres proyek" bila aktif. Kartu lewat target ditandai merah dan dihitung di lencana menu. | Owner memindahkan; CS hanya melihat |
+| **Laporan & Keuangan** | Pilih tahun → KPI (diterima, ditagihkan, piutang, lewat jatuh tempo, nilai kontrak, konversi lead), grafik pendapatan per bulan (diterima vs ditagihkan), umur piutang (belum jatuh tempo, 1–30, 31–60, 61–90, >90 hari), funnel lead → klien & pesanan → lunas, pendapatan per paket, klien teratas, dan daftar tagihan terlambat dengan tombol **Ingatkan via WhatsApp**. Unduh Excel pendapatan & piutang. | Owner saja |
+| **Pencarian global** | Tombol **Cari** di bilah atas, atau tekan **Ctrl+K** / **/**. Satu kotak untuk lead, klien, pesanan (DA-…), tagihan (INV-…), kwitansi (KW-…), kontak CRM (nama/nomor WA dalam format apa pun), portofolio, paket, layanan, testimoni, FAQ, dan menu. Enter membuka halaman yang sudah tersaring. | Owner & CS (CS tidak melihat klien, pesanan, tagihan) |
+| **Tahap di Area Klien** | Kartu proyek klien menampilkan langkah tahap (✓ selesai, tahap berjalan, berikutnya). | Klien |
+
+Semua angka laporan dihitung dari data di Sheets. Pendapatan = pembayaran yang sudah diverifikasi (sama dengan dasbor).
+
+### Memperbarui dari v1.0.2 (atau v1.0.1)
+
+1. **Backend**, di Apps Script:
+   - ganti isi **Kode.gs** dan **Tagihan.gs** dengan versi baru;
+   - tambah berkas baru: **+ → Skrip** → nama `Laporan` → tempel isi **Laporan.gs** → **Ctrl+S**;
+   - dari v1.0.1: ganti juga **Konten.gs, Setup.gs, AI.gs**;
+   - lalu **Deploy → Kelola deployment → ✎ → Versi: Versi baru → Deploy**. URL /exec tetap sama.
+   - Kolom `tahap` di tab Pesanan ditambahkan otomatis saat pertama dipakai. **Tidak perlu** menjalankan `setupAppEnvironment` lagi.
+2. **Frontend**: ekstrak `digitalandiandin-update-v1.0.3.zip` lalu salin isinya ke folder repository (timpa berkas lama; ada berkas baru `js/admin-laporan.js`). `js/config.js` tidak disertakan agar URL /exec Anda tetap. Lalu `git add .` → `git commit -m "Digitalandiandin v1.0.3"` → `git push`.
+3. Tunggu ±1–2 menit, buka panel, tekan **Ctrl+Shift+R**.
+
+---
+
 ## Yang baru di v1.0.2 (landing page)
 
 Tampilan tetap gaya pastel yang sama; seksi baru mengikuti kartu kaca & warna pink yang sudah ada.
@@ -175,17 +199,7 @@ Catatan angka:
 - Data contoh bawaan setup (testimoni, klien, pesanan contoh) **tidak ikut dihitung**, jadi angka tidak pernah dikarang.
 - Pita angka hanya tampil bila minimal 2 angka bukan nol.
 
-### Memperbarui dari v1.0.1
-
-1. **Backend**: di Apps Script, ganti isi **Kode.gs, Konten.gs, Setup.gs, AI.gs** dengan versi baru (Ctrl+A → tempel → Ctrl+S). Lalu **Deploy → Kelola deployment → ✎ → Versi: Versi baru → Deploy**. URL /exec tetap sama.
-   - Tab `Jasa` dan `LogoKlien` dibuat otomatis saat pertama dibutuhkan, berisi 6 layanan bawaan. **Tidak perlu** menjalankan `setupAppEnvironment` lagi.
-2. **Frontend**: ekstrak `digitalandiandin-update-v1.0.2.zip` lalu salin isinya ke folder repository (timpa berkas lama). `js/config.js` sengaja tidak disertakan agar URL /exec Anda tetap. Lalu:
-   ```
-   git add .
-   git commit -m "Digitalandiandin v1.0.2"
-   git push
-   ```
-3. Tunggu ±1–2 menit, buka situs, tekan **Ctrl+Shift+R**.
+Tab `Jasa` dan `LogoKlien` dibuat otomatis saat pertama dibutuhkan, berisi 6 layanan bawaan.
 
 ---
 
@@ -264,6 +278,8 @@ Spreadsheet lama harus bisa dibuka oleh akun pemilik Apps Script.
 | CS menjawab "belum bisa menjawab" | Belum ada kunci AI atau semua penyedia gagal. Isi kunci di **CS AI**, lalu tambah info di tab **Pengetahuan**. |
 | Gambar dari Drive tidak tampil | Unggah lewat tombol unggah di panel (otomatis dibagikan), atau atur berkas Drive ke "Siapa saja yang memiliki link". |
 | Seksi Services / How I Work / menu Jenis Layanan tidak muncul setelah update | Frontend sudah v1.0.2 tetapi backend belum: ganti 4 berkas .gs lalu **Versi baru → Deploy**. Bila masih versi lama, tekan **Ctrl+Shift+R**. |
+| Menu Pipeline / Laporan menampilkan "Aksi tidak dikenal: pipeline.data" atau "laporan.data" | Berkas `Laporan.gs` belum ditambahkan atau belum dibuat **Versi baru → Deploy**. |
+| Kartu Pipeline tidak bisa diseret | Hanya Owner yang bisa memindahkan. Di HP pakai tombol ‹ › di bawah kartu. |
 | Pita angka tidak tampil | Belum ada minimal 2 angka asli (data contoh tidak dihitung), atau `STAT_TAMPIL` diisi `tidak`. |
 | Edit langsung di Sheets belum terlihat | Cache diperbarui paling lama 1 jam. Untuk seketika, jalankan `bersihkanCache` atau klik tombol ↻ di panel. |
 | Tombol Google tidak muncul di halaman masuk | Client ID belum disimpan di **Data & Sistem → Keamanan**, atau browser masih memuat versi lama (tekan **Ctrl+Shift+R**). |
@@ -287,6 +303,7 @@ Spreadsheet lama harus bisa dibuka oleh akun pemilik Apps Script.
   - email ±100 per hari;
   - UrlFetch ±20.000 per hari;
   - pemicu ±90 menit per hari.
+- Laporan & Keuangan hanya untuk Owner. Pencarian global untuk CS tidak menampilkan klien, pesanan, tagihan, dan kwitansi.
 - Paket AI gratis bisa memakai data untuk pelatihan model. Jangan masukkan data pribadi ke Pengetahuan CS AI.
 - Kecepatan dijaga dengan beberapa cara:
   - tabel di-cache berversi;

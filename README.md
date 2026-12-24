@@ -22,12 +22,15 @@ Ini adalah frontend statis yang di-host di GitHub Pages. Backend-nya berjalan di
   - Kelola Data (dropdown);
   - Studio Konten;
   - Leads;
+  - Pipeline Pesanan (Kanban per tahap, seret-lepas);
   - Klien & Pesanan;
   - Tagihan;
+  - Laporan & Keuangan (pendapatan, umur piutang, funnel);
   - CRM;
   - WhatsApp (Fonnte);
   - CS AI;
-  - Data & Sistem (migrasi, pengguna, keamanan & Masuk dengan Google, log, cadangan).
+  - Data & Sistem (migrasi, pengguna, keamanan & Masuk dengan Google, log, cadangan);
+  - pencarian global di bilah atas (Ctrl+K).
 
 **Satu-satunya isian yang perlu diubah adalah `js/config.js`**, yaitu URL Web App Apps Script yang berakhiran `/exec`. Tidak ada rahasia di frontend.
 

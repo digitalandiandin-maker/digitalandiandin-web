@@ -1,6 +1,6 @@
 /* sw.js — Service worker: aset statis cache-dulu + segarkan di latar; halaman jaringan-dulu dengan cadangan offline.
    API Google Apps Script TIDAK PERNAH di-cache. Naikkan VERSI setiap rilis. */
-var VERSI = 'da-v1.0.2';
+var VERSI = 'da-v1.0.3';
 var ASET = ['./', './index.html', './klien.html', './admin.html', './manifest.json',
   './css/inti.css?v=1.0.0', './css/publik.css?v=1.0.0', './css/panel.css?v=1.0.0',
   './js/config.js?v=1.0.0', './js/ikon.js?v=1.0.0', './js/inti.js?v=1.0.0', './js/demo-data.js?v=1.0.0', './js/efek.js?v=1.0.0', './js/publik.js?v=1.0.0', './js/cs.js?v=1.0.0',

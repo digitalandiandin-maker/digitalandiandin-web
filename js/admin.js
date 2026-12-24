@@ -17,8 +17,10 @@
     { id: 'studio', l: 'Studio Konten', ikon: 'palette', peran: OWN },
     { judul: 'Bisnis' },
     { id: 'leads', l: 'Leads / Pesan Masuk', ikon: 'inbox', peran: ADM, lencana: 'leads' },
+    { id: 'pipeline', l: 'Pipeline Pesanan', ikon: 'kanban', peran: ADM, lencana: 'lewat' },
     { id: 'klien', l: 'Klien & Pesanan', ikon: 'briefcase', peran: OWN },
     { id: 'tagihan', l: 'Tagihan & Pembayaran', ikon: 'receipt', peran: OWN, lencana: 'bukti' },
+    { id: 'laporan', l: 'Laporan & Keuangan', ikon: 'chart-column', peran: OWN },
     { judul: 'Komunikasi' },
     { id: 'crm', l: 'CRM Kontak', ikon: 'users', peran: ADM },
     { id: 'wa', l: 'WhatsApp & Notifikasi', ikon: 'megaphone', peran: ADM, lencana: 'notifGagal' },
@@ -67,6 +69,11 @@
     segarkanDiam: I.debounce(function () { if (!document.querySelector('.modal-lapis, .laci-lapis')) Router.tampilkan(true); }, 150)
   };
   function halaman(id, def) { Halaman[id] = def; }
+  /** Buka halaman dengan filter/tab yang sudah diisi (dipakai pencarian global). */
+  function buka(rute, h) {
+    var lama = HST[rute] || {}; HST[rute] = Object.assign({}, lama, h || {});
+    if (location.hash === '#/' + rute) Router.tampilkan(); else location.hash = '#/' + rute;
+  }
   /** Tulis + baca ulang halaman dalam 1 panggilan (_sesudah) → layar langsung terbarui. */
   function simpan(aksi, payload, btn, opsi) {
     opsi = opsi || {};
@@ -210,7 +217,7 @@
   function gambarShell() {
     app.innerHTML = '<div class="shell"><aside class="sisi" id="sisi"><a class="logo" href="#/dasbor">' + esc(BOOT.brand || 'Digitalandiandin') + '</a><span class="lencana pink peran"></span><nav class="menu" id="menu" aria-label="Menu admin"></nav>' +
       '<div class="sisi-kaki"><a class="tbl kecil" href="index.html" target="_blank" rel="noopener">' + ic('external-link') + ' Lihat situs</a><div class="pengguna-chip"><span class="av"></span><div><b class="nama"></b><small class="email"></small></div><button class="tbl-ikon kecil" id="tAkun" aria-label="Menu akun" style="margin-left:auto">' + ic('settings') + '</button></div></div></aside>' +
-      '<div class="utama-panel"><header class="atas"><button class="tbl-ikon burger" id="tBurger" aria-label="Buka menu">' + ic('menu') + '</button><h1 id="judulHal"></h1><button class="tbl-ikon kecil" id="tSegar" aria-label="Segarkan data" title="Segarkan data">' + ic('refresh-cw') + '</button></header><main class="isi-panel" id="isi"></main></div></div>';
+      '<div class="utama-panel"><header class="atas"><button class="tbl-ikon burger" id="tBurger" aria-label="Buka menu">' + ic('menu') + '</button><h1 id="judulHal"></h1><button class="tbl cari-global" id="tCari" type="button" aria-label="Cari di seluruh panel (Ctrl+K)">' + ic('search') + '<span>Cari…</span><kbd>Ctrl K</kbd></button><button class="tbl-ikon kecil" id="tSegar" aria-label="Segarkan data" title="Segarkan data">' + ic('refresh-cw') + '</button></header><main class="isi-panel" id="isi"></main></div></div>';
     gambarMenu();
     $('#tBurger').onclick = function () { $('#sisi').classList.add('buka'); var t = document.createElement('div'); t.className = 'tirai'; t.onclick = function () { $('#sisi').classList.remove('buka'); t.remove(); }; $('.shell').appendChild(t); };
     $('#tSegar').onclick = function () { I.Data.hapusSemua(); Router.tampilkan(); segarkanLencana(); };
@@ -504,8 +511,8 @@
   });
 
   /* ============================== Mulai ============================== */
-  window.Adm = { halaman: halaman, Router: Router, simpan: simpan, laci: laci, muatData: muatData, KD: KD, daftarKelola: daftarKelola, formKelola: formKelola, ambilNilai: ambilNilai, tampilSalah: tampilSalah, medanHtml: medanHtml, pasangGambar: pasangGambar,
-    grafikBatang: grafikBatang, donat: donat, peran: peran, boot: function () { return BOOT; }, segarkanLencana: segarkanLencana,
+  window.Adm = { halaman: halaman, buka: buka, menu: function () { return MENU; }, boleh: boleh, Halaman: Halaman, Router: Router, simpan: simpan, laci: laci, muatData: muatData, KD: KD, daftarKelola: daftarKelola, formKelola: formKelola, ambilNilai: ambilNilai, tampilSalah: tampilSalah, medanHtml: medanHtml, pasangGambar: pasangGambar,
+    grafikBatang: grafikBatang, donat: donat, ringkasAngka: ringkasAngka, skalaRapi: skalaRapi, BULAN: BULAN, peran: peran, boot: function () { return BOOT; }, segarkanLencana: segarkanLencana,
     status: function (st) { var m = { 'Lunas': 'ok', 'Gratis': 'ok', 'Terverifikasi': 'ok', 'Selesai': 'ok', 'Terkirim': 'ok', 'Menunggu Verifikasi': 'warn', 'Menunggu': 'warn', 'Antri': 'warn', 'Berjalan': 'info', 'Dikerjakan': 'info', 'Belum Bayar': 'pink', 'Baru': 'ungu', 'Terlambat': 'bad', 'Ditolak': 'bad', 'Gagal': 'bad', 'Batal': '', 'Dihentikan': '' }; return '<span class="lencana ' + (m[st] || '') + '">' + esc(st || '-') + '</span>'; } };
   function mulai() {
     app = document.getElementById('app');

@@ -31,6 +31,7 @@
   }
   A.formKlien = formKlien;
 
+  function tahapList() { var b = A.boot && A.boot(); return (b && b.tahap) || []; }
   function formPesanan(p, klien, layanan) {
     p = p || {}; var baru = !p.id;
     var l = A.laci({ judul: baru ? 'Pesanan baru' : 'Ubah pesanan ' + p.noPesanan, isi:
@@ -39,6 +40,7 @@
       '<div class="medan"><label class="wajib" for="pj">Judul proyek</label><input class="masukan" id="pj" data-k="judul" value="' + esc(p.judul || '') + '" placeholder="mis. Web App Kasir — Toko X"></div>' +
       '<div class="medan"><label for="pp">Judul publik untuk "Current Quest" (opsional)</label><input class="masukan" id="pp" data-k="judulPublik" value="' + esc(p.judulPublik || '') + '" placeholder="mis. Aplikasi kasir UMKM"><span class="bantu">Ditampilkan di situs bila "Tampil sebagai quest" aktif. Jangan cantumkan nama klien tanpa izin.</span></div>' +
       '<div class="grid-2"><div class="medan"><label for="pn">Nilai proyek (Rp)</label><input class="masukan" id="pn" data-k="nilai" inputmode="numeric" value="' + esc(p.nilai || '') + '"></div><div class="medan"><label for="ps">Status</label><select class="masukan" id="ps" data-k="status">' + ['Baru', 'Dikerjakan', 'Selesai', 'Batal'].map(function (s) { return '<option' + ((p.status || 'Baru') === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div></div>' +
+      (tahapList().length ? '<div class="medan"><label for="pth">Tahap pengerjaan</label><select class="masukan" id="pth" data-k="tahap"><option value="">— Otomatis dari progres —</option>' + tahapList().map(function (t) { return '<option' + (t === p.tahap ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select><span class="bantu">Juga bisa diatur dengan menyeret kartu di Pipeline Pesanan.</span></div>' : '') +
       '<div class="medan"><label for="pg">Progres: <b id="pgv">' + (Number(p.progres) || 0) + '%</b></label><input type="range" min="0" max="100" step="5" id="pg" data-k="progres" value="' + (Number(p.progres) || 0) + '" style="accent-color:#C9286C"></div>' +
       '<div class="grid-2"><div class="medan"><label for="pm">Mulai</label><input class="masukan" type="date" id="pm" data-k="mulai" value="' + esc(String(p.mulai || hariIni()).slice(0, 10)) + '"></div><div class="medan"><label for="pt">Target selesai</label><input class="masukan" type="date" id="pt" data-k="target" value="' + esc(String(p.target || '').slice(0, 10)) + '"></div></div>' +
       '<label class="baris" style="justify-content:space-between"><b style="font-size:13.5px">Tampil sebagai Current Quest di situs</b><span class="saklar"><input type="checkbox" data-k="tampilQuest"' + (p.tampilQuest === 'ya' ? ' checked' : '') + '><span></span></span></label>' +
@@ -76,6 +78,8 @@
       A.simpan('tagihan.terbit', { pesananId: p.id, items: baris, kirimNotif: l.$('#tnotif').checked }, e.currentTarget).then(function () { l.tutup(); });
     };
   }
+
+  A.formPesanan = formPesanan; A.formTagihan = formTagihan;
 
   A.halaman('klien', {
     judul: 'Klien & Pesanan', ikon: 'briefcase', peran: OWN,

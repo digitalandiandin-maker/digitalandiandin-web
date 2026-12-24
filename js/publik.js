@@ -291,7 +291,7 @@
     function gambar() {
       var n = data.length; if (!n) return;
       $$('#alurTahap li').forEach(function (li, i) { li.classList.toggle('aktif', i === aktif); li.classList.toggle('lewat', i < aktif); var b = li.querySelector('button'); b.setAttribute('aria-expanded', i === aktif); });
-      var a = data[aktif], pct = Math.round((aktif + 1) / n * 100), dari = (api._pct == null ? pct : api._pct); api._pct = pct;
+      var a = data[aktif], pct = Math.round((aktif + 0.5) / n * 100), dari = (api._pct == null ? pct : api._pct); api._pct = pct;
       $('#alurLayar').innerHTML = '<div class="hp-mini"><div class="hp-kepala"><span class="logo">' + esc(S.BRAND || '') + '</span><span class="lencana pink">Area Klien</span></div>' +
         '<div class="hp-kartu"><small>Tahap ' + (aktif + 1) + ' dari ' + n + '</small><b>' + ic(IK[aktif] || 'star') + ' ' + esc(a[0]) + '</b><div class="hp-progres"><i style="width:' + pct + '%;--dari:' + dari + '%"></i></div><span class="kecil">Progres proyek ' + pct + '%</span></div>' +
         '<ul class="hp-daftar">' + data.map(function (x, i) { return '<li class="' + (i < aktif ? 'ok' : i === aktif ? 'kini' : '') + '">' + (i < aktif ? ic('circle-check') : i === aktif ? ic('hourglass') : '<i class="titik"></i>') + '<span>' + esc(x[0]) + '</span></li>'; }).join('') + '</ul>' +
