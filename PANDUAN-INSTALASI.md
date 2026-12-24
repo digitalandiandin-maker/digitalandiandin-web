@@ -1,4 +1,4 @@
-# Panduan Instalasi Digitalandiandin v1.0.1
+# Panduan Instalasi Digitalandiandin v1.0.2
 
 Web app portofolio & layanan digital: landing page publik bertema dunia pastel, **Area Klien** (tagihan, unggah bukti, kwitansi PDF ber-QR), dan **Panel Admin** (Studio Konten, Kelola Data, Leads, Klien & Pesanan, Tagihan, CRM, WhatsApp, CS AI, Migrasi).
 
@@ -42,7 +42,7 @@ Berkas backend **tidak** ada di ZIP. Ada 9 berkas yang diserahkan terpisah: `app
 
    Fungsi ini membuat:
    - folder Drive `DIGITALANDIANDIN` (berisi `Aset`, `Bukti-Bayar`, `Backup`);
-   - spreadsheet `DB_DIGITALANDIANDIN` (21 tab), dengan kolom nomor HP berformat teks agar angka 0 di depan tidak hilang;
+   - spreadsheet `DB_DIGITALANDIANDIN` (23 tab), dengan kolom nomor HP berformat teks agar angka 0 di depan tidak hilang;
    - data awal **contoh**;
    - rahasia di Script Properties;
    - akun Owner dan akses darurat;
@@ -66,13 +66,13 @@ Berkas backend **tidak** ada di ZIP. Ada 9 berkas yang diserahkan terpisah: `app
 
 ## Tahap B — Frontend (GitHub Pages)
 
-1. Ekstrak `digitalandiandin-web-v1.0.1.zip`. Folder `digitalandiandin-web` adalah **folder kerja Anda**. Di dalamnya langsung ada `index.html`. Jangan masuk lebih dalam, jangan naik satu level.
+1. Ekstrak `digitalandiandin-web-v1.0.2.zip`. Folder `digitalandiandin-web` adalah **folder kerja Anda**. Di dalamnya langsung ada `index.html`. Jangan masuk lebih dalam, jangan naik satu level.
 2. Buka `js/config.js` dengan Notepad dan ganti URL contoh dengan URL `/exec` Anda:
    ```js
    window.CONFIG = Object.assign({
      GAS_API_URL: 'https://script.google.com/macros/s/XXXX/exec',
      APP_NAMA: 'Digitalandiandin',
-     VERSI: '1.0.1'
+     VERSI: '1.0.2'
    }, window.CONFIG || {});
    ```
 3. Pasang Git (<https://git-scm.com/download/win>), lalu jalankan sekali:
@@ -85,7 +85,7 @@ Berkas backend **tidak** ada di ZIP. Ada 9 berkas yang diserahkan terpisah: `app
    ```
    git init
    git add .
-   git commit -m "Digitalandiandin v1.0.1"
+   git commit -m "Digitalandiandin v1.0.2"
    git branch -M main
    git remote add origin https://github.com/USERNAME/digitalandiandin.git
    git push -u origin main
@@ -115,11 +115,14 @@ Untuk memperbarui situs, jalankan `git add .` → `git commit -m "…"` → `git
    - isi nama brand, nomor WhatsApp, tagline, foto profil, CV, dan musik;
    - atur teks hero, callout 01–05 (format `Judul|Sub|x,y,ax,ay` untuk menggeser posisi), badges, tech stack, sosial, dan alur;
    - atur promo (pita & hitung mundur);
+   - kelompok **Seksi**: teks pita berjalan (`TICKER`, satu layanan per baris), judul seksi Services, Alur Kerja, dan Logo, serta `STAT_TAMPIL` (`ya`/`tidak`) untuk pita angka;
    - atur efek: kupu-kupu, awan, dan kilau CTA (bisa dimatikan).
 3. Ganti **data contoh** lewat menu **Kelola Data** (dropdown):
    - **Hero Slide**: banyak gambar, berganti otomatis.
    - **Portofolio**: banyak gambar per kartu (slideshow).
    - **Produk & Layanan**: **harga contoh wajib diganti**.
+   - **Jenis Layanan**: kartu di seksi *Services* landing page. Pilih ikon, tulis deskripsi singkat, dan isi **Kategori portofolio terkait** (mis. `Dashboard Instansi, Monitoring`). Kartu lalu menampilkan "N proyek" dan bisa diklik untuk menyaring portofolio. Tanpa kategori, kartu menjadi tombol konsultasi WA.
+   - **Logo Klien**: seksi "Dipercaya oleh". **Pasang logo hanya dengan izin pemiliknya.** Seksi tersembunyi bila belum ada logo; 5 logo atau lebih bergerak pelan.
    - **Testimoni**: hanya pakai ulasan asli dengan izin klien.
    - **FAQ**.
 
@@ -152,6 +155,37 @@ Untuk memperbarui situs, jalankan `git add .` → `git commit -m "…"` → `git
    4. **Tagihan & Pembayaran → Terbitkan** (pola DP 50% / lunas / 3 termin).
    5. Klien masuk di **klien.html** dengan no. pesanan atau no. WA, mencentang beberapa tagihan, lalu mengunggah **satu bukti transfer**.
    6. Admin membuka **Verifikasi** dan memilih Terima. Kwitansi `KW-2026-000001` terbit. Klien mengunduh PDF ber-QR, dan QR membuka halaman cek keaslian.
+
+---
+
+## Yang baru di v1.0.2 (landing page)
+
+Tampilan tetap gaya pastel yang sama; seksi baru mengikuti kartu kaca & warna pink yang sudah ada.
+
+| Seksi | Isinya | Diatur di |
+|---|---|---|
+| Pita berjalan | Daftar layanan bergerak di bawah hero (berhenti saat disorot) | Studio Konten → `TICKER` |
+| Services | Kartu layanan + ikon + "N proyek"; klik → portofolio tersaring | Kelola Data → Jenis Layanan |
+| Pita angka | Proyek, pesanan selesai, klien, rating — **dihitung otomatis dari data asli** | Otomatis; matikan dengan `STAT_TAMPIL = tidak` |
+| Dipercaya oleh | Logo klien (hanya dengan izin) | Kelola Data → Logo Klien |
+| How I Work | 5 tahap berganti otomatis + layar HP "Area Klien" yang ikut berubah; bisa diklik | Studio Konten → `ALUR`, `ALUR_JUDUL`, `ALUR_SUB` |
+| Pop-up portofolio | Panah ‹ ›, penghitung `1 / 3`, geser jari, tombol ← →, tombol "Pesan aplikasi serupa" | Otomatis dari galeri Portofolio |
+
+Catatan angka:
+- Data contoh bawaan setup (testimoni, klien, pesanan contoh) **tidak ikut dihitung**, jadi angka tidak pernah dikarang.
+- Pita angka hanya tampil bila minimal 2 angka bukan nol.
+
+### Memperbarui dari v1.0.1
+
+1. **Backend**: di Apps Script, ganti isi **Kode.gs, Konten.gs, Setup.gs, AI.gs** dengan versi baru (Ctrl+A → tempel → Ctrl+S). Lalu **Deploy → Kelola deployment → ✎ → Versi: Versi baru → Deploy**. URL /exec tetap sama.
+   - Tab `Jasa` dan `LogoKlien` dibuat otomatis saat pertama dibutuhkan, berisi 6 layanan bawaan. **Tidak perlu** menjalankan `setupAppEnvironment` lagi.
+2. **Frontend**: ekstrak `digitalandiandin-update-v1.0.2.zip` lalu salin isinya ke folder repository (timpa berkas lama). `js/config.js` sengaja tidak disertakan agar URL /exec Anda tetap. Lalu:
+   ```
+   git add .
+   git commit -m "Digitalandiandin v1.0.2"
+   git push
+   ```
+3. Tunggu ±1–2 menit, buka situs, tekan **Ctrl+Shift+R**.
 
 ---
 
@@ -229,6 +263,8 @@ Spreadsheet lama harus bisa dibuka oleh akun pemilik Apps Script.
 | WA tidak terkirim / antrean menumpuk | Periksa token, status perangkat Fonnte (`connect`), saklar WA, dan pemicu (jalankan `pasangTrigger`). Lihat tab **Antrean & Riwayat**. |
 | CS menjawab "belum bisa menjawab" | Belum ada kunci AI atau semua penyedia gagal. Isi kunci di **CS AI**, lalu tambah info di tab **Pengetahuan**. |
 | Gambar dari Drive tidak tampil | Unggah lewat tombol unggah di panel (otomatis dibagikan), atau atur berkas Drive ke "Siapa saja yang memiliki link". |
+| Seksi Services / How I Work / menu Jenis Layanan tidak muncul setelah update | Frontend sudah v1.0.2 tetapi backend belum: ganti 4 berkas .gs lalu **Versi baru → Deploy**. Bila masih versi lama, tekan **Ctrl+Shift+R**. |
+| Pita angka tidak tampil | Belum ada minimal 2 angka asli (data contoh tidak dihitung), atau `STAT_TAMPIL` diisi `tidak`. |
 | Edit langsung di Sheets belum terlihat | Cache diperbarui paling lama 1 jam. Untuk seketika, jalankan `bersihkanCache` atau klik tombol ↻ di panel. |
 | Tombol Google tidak muncul di halaman masuk | Client ID belum disimpan di **Data & Sistem → Keamanan**, atau browser masih memuat versi lama (tekan **Ctrl+Shift+R**). |
 | Muncul error `origin_mismatch` / "no registered origin" di jendela Google | Domain situs belum ada di **Authorized JavaScript origins**. Isinya harus domain saja (`https://USERNAME.github.io`), lalu tunggu beberapa menit. |

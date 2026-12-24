@@ -199,3 +199,8 @@ table.tabel { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .kode-salin { display: flex; gap: 8px; align-items: center; background: #2D1F3D; color: #FFF4FA; border-radius: 12px; padding: 8px 8px 8px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; }
 .kode-salin code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; background: none; color: inherit; padding: 0; }
 .kode-salin .tbl { flex: none; }
+/* v1.0.2 — pemilih ikon (Jenis Layanan) */
+.pilih-ikon { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; }
+.pilih-ikon button { height: 44px; border-radius: 12px; border: 1px solid var(--kaca-tepi); background: rgba(255, 255, 255, .7); color: var(--tinta-2); display: grid; place-items: center; cursor: pointer; transition: box-shadow .2s; }
+.pilih-ikon button:hover { background: #fff; color: var(--pink-teks); }
+.pilih-ikon button.aktif { background: linear-gradient(135deg, #EC4D8A, #C9286C); color: #fff; box-shadow: var(--bayang-pink); border-color: transparent; }

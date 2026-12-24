@@ -6,7 +6,11 @@ Ini adalah frontend statis yang di-host di GitHub Pages. Backend-nya berjalan di
   - slideshow hero;
   - callout 01–05;
   - kartu HUD;
-  - portofolio dengan banyak gambar per kartu;
+  - pita berjalan berisi daftar layanan;
+  - kartu jenis layanan (klik → portofolio tersaring);
+  - pita angka otomatis dari data asli dan logo klien;
+  - alur kerja interaktif dengan layar HP "Area Klien";
+  - portofolio dengan banyak gambar per kartu, pop-up bergaleri (panah, 1/N, geser);
   - paket harga dan hitung mundur promo;
   - testimoni yang bergeser otomatis dan bisa dibuka sebagai popup;
   - CS AI;

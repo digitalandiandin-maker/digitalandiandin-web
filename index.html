@@ -15,16 +15,16 @@
 <link rel="preload" href="img/dunia-1.webp" as="image">
 <link rel="preload" href="fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/inti.css?v=1.0.1">
-<link rel="stylesheet" href="css/publik.css?v=1.0.1">
+<link rel="stylesheet" href="css/inti.css?v=1.0.2">
+<link rel="stylesheet" href="css/publik.css?v=1.0.2">
 <script>window.CONFIG = { AREA: 'pub' };</script>
-<script src="js/config.js?v=1.0.1" defer></script>
-<script src="js/ikon.js?v=1.0.1" defer></script>
-<script src="js/inti.js?v=1.0.1" defer></script>
-<script src="js/demo-data.js?v=1.0.1" defer></script>
-<script src="js/efek.js?v=1.0.1" defer></script>
-<script src="js/publik.js?v=1.0.1" defer></script>
-<script src="js/cs.js?v=1.0.1" defer></script>
+<script src="js/config.js?v=1.0.2" defer></script>
+<script src="js/ikon.js?v=1.0.2" defer></script>
+<script src="js/inti.js?v=1.0.2" defer></script>
+<script src="js/demo-data.js?v=1.0.2" defer></script>
+<script src="js/efek.js?v=1.0.2" defer></script>
+<script src="js/publik.js?v=1.0.2" defer></script>
+<script src="js/cs.js?v=1.0.2" defer></script>
 </head>
 <body>
 <a class="sr" href="#about">Lewati ke konten</a>
@@ -115,6 +115,8 @@
   </div>
 </section>
 
+<div class="pita-jalan" id="pitaJalan" hidden><div class="pita-trek" id="pitaTrek"></div></div>
+
 <section class="seksi" id="about" aria-labelledby="judulAbout">
   <div class="seksi-kepala"><span class="eyebrow">01 · ABOUT ME</span><h2 id="judulAbout" data-s="ABOUT_JUDUL">Halo, saya developer web app yang suka hal rapi & cepat</h2></div>
   <div class="tentang kaca">
@@ -123,6 +125,21 @@
       <div class="baris"><a class="tbl utama kilau" href="#contact"><span data-ikon-isi="message-circle"></span> Konsultasi Gratis</a><a class="tbl" id="cvLink" href="#" target="_blank" rel="noopener" hidden><span data-ikon-isi="download"></span> <span data-s="CTA_KEDUA">Unduh CV</span></a></div>
     </div>
   </div>
+</section>
+
+<section class="seksi" id="services" aria-labelledby="judulJasa" hidden>
+  <div class="seksi-kepala"><span class="eyebrow"><span data-ikon-isi="sparkles"></span> SERVICES</span><h2 id="judulJasa" data-s="JASA_JUDUL">Layanan yang bisa saya kerjakan</h2><p data-s="JASA_SUB">Klik salah satu layanan untuk melihat contoh proyeknya di portofolio.</p></div>
+  <div class="jasa-grid" id="jasaGrid"></div>
+</section>
+
+<section class="pita-stat" id="statBand" aria-label="Angka singkat" hidden>
+  <div class="stat-grid" id="statGrid"></div>
+  <p class="stat-cat"><span data-ikon-isi="info"></span> Angka dihitung otomatis dari data aplikasi.</p>
+</section>
+
+<section class="logo-klien" id="logoKlien" aria-labelledby="judulLogo" hidden>
+  <p class="logo-judul" id="judulLogo" data-s="LOGO_JUDUL">Dipercaya oleh</p>
+  <div class="logo-jendela"><div class="logo-trek" id="logoTrek"></div></div>
 </section>
 
 <section class="seksi" id="projects" aria-labelledby="judulProjects">
@@ -136,7 +153,14 @@
   <div class="promo-pita" id="promoPita" hidden></div>
   <div class="harga-grid" id="hargaGrid"><div class="kerangka" style="height:460px"></div><div class="kerangka" style="height:460px"></div><div class="kerangka" style="height:460px"></div></div>
   <div class="bayar-info kaca" id="bayarInfo" hidden></div>
-  <div class="alur" id="alur"></div>
+</section>
+
+<section class="seksi" id="workflow" aria-labelledby="judulAlur">
+  <div class="seksi-kepala"><span class="eyebrow"><span data-ikon-isi="map"></span> HOW I WORK</span><h2 id="judulAlur" data-s="ALUR_JUDUL">Dari ide bisnis menjadi aplikasi siap pakai</h2><p data-s="ALUR_SUB">Setiap tahap terlihat di Area Klien dan dikabarkan lewat WhatsApp.</p></div>
+  <div class="alur2 kaca kuat" id="alur2">
+    <ol class="alur-tahap" id="alurTahap"></ol>
+    <div class="alur-layar" id="alurLayar" aria-live="polite"></div>
+  </div>
 </section>
 
 <section class="seksi" id="journal" aria-labelledby="judulJournal">
@@ -179,7 +203,7 @@
 
 <footer class="kaki">
   <div><b class="logo" style="font-size:22px" data-s="BRAND">Digitalandiandin</b><div class="kecil" data-s="FOOTER_TEKS"></div><div class="kecil">© <span id="tahun">2026</span> · <span data-s="TAGLINE_PILL"></span></div></div>
-  <nav aria-label="Tautan kaki"><a href="klien.html">Area Klien</a><button type="button" class="tautan tautan-privasi">Kebijakan Privasi</button><a href="#faq">FAQ</a><a href="#contact">Kontak</a><a href="admin.html" rel="nofollow">Masuk Admin</a></nav>
+  <nav aria-label="Tautan kaki"><a href="#services">Layanan</a><a href="#workflow">Alur Kerja</a><a href="klien.html">Area Klien</a><button type="button" class="tautan tautan-privasi">Kebijakan Privasi</button><a href="#faq">FAQ</a><a href="#contact">Kontak</a><a href="admin.html" rel="nofollow">Masuk Admin</a></nav>
 </footer>
 
 <div class="apung-wadah">

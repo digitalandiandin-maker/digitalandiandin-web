@@ -12,6 +12,7 @@
     { id: 'dasbor', l: 'Dasbor', ikon: 'layout-dashboard', peran: ADM },
     { grup: 'data', l: 'Kelola Data', ikon: 'database', peran: ADM, sub: [
       { id: 'data/Hero', l: 'Hero Slide', peran: OWN }, { id: 'data/Portofolio', l: 'Portofolio', peran: OWN }, { id: 'data/Layanan', l: 'Produk & Layanan', peran: OWN },
+      { id: 'data/Jasa', l: 'Jenis Layanan', peran: OWN }, { id: 'data/LogoKlien', l: 'Logo Klien', peran: OWN },
       { id: 'data/Testimoni', l: 'Testimoni', peran: ADM }, { id: 'data/Faq', l: 'FAQ', peran: ADM }] },
     { id: 'studio', l: 'Studio Konten', ikon: 'palette', peran: OWN },
     { judul: 'Bisnis' },
@@ -243,12 +244,15 @@
     $$('.menu a').forEach(function (a) { a.classList.toggle('aktif', a.getAttribute('href') === h || h.indexOf(a.getAttribute('href') + '?') === 0); });
   }
   function segarkanLencana() { I.API.panggil('auth.boot', { _fresh: true }, { diam: true }).then(terapkanLencana).catch(function () { }); }
+  var navTerakhir = 0; window.addEventListener('hashchange', function () { navTerakhir = Date.now(); });
   function prefetchPeran() {
     var daftar = [];
     var ambil = function (ids) { var a = []; ids.forEach(function (x) { var r = x.split('/'), d = Halaman[r[0]]; if (d && d.muat && boleh(d.peran) && (!d.subPeran || d.subPeran(r[1] || ''))) { try { a = a.concat(d.muat({ sub: r[1] || '', q: {}, h: {} })); } catch (e) { } } }); return a; };
     I.Data.prefetch(ambil(['dasbor', 'leads', 'tagihan', 'crm']));
     // gelombang kedua (idle, ±3 dtk): menu lain ikut siap agar setiap klik terasa instan; tetap 1–2 batch
-    setTimeout(function () { I.Data.prefetch(ambil(['data/Hero', 'data/Portofolio', 'data/Layanan', 'data/Testimoni', 'data/Faq', 'studio', 'klien', 'wa'])); }, 3000);
+    // ditunda bila pengguna baru saja pindah menu, agar tidak berebut jaringan dengan klik pengguna
+    var gelombang2 = function () { if (Date.now() - navTerakhir < 2500) { setTimeout(gelombang2, 1500); return; } I.Data.prefetch(ambil(['data/Hero', 'data/Portofolio', 'data/Layanan', 'data/Testimoni', 'data/Faq', 'studio', 'klien', 'wa'])); };
+    setTimeout(gelombang2, 3000);
   }
   function menuAkun() {
     var m = UI.modal({ judul: 'Akun', isi: '<div class="pengguna-chip"><span class="av">' + esc((BOOT.me.nama || '?').charAt(0)) + '</span><div><b>' + esc(BOOT.me.nama) + '</b><small>' + esc(BOOT.me.email) + ' · ' + esc(BOOT.me.peran) + '</small></div></div>' +
@@ -311,6 +315,13 @@
       { k: 'nama', l: 'Nama klien', wajib: 1 }, { k: 'peran', l: 'Jabatan / usaha' }, { k: 'isi', l: 'Isi ulasan', t: 'area', wajib: 1 }, { k: 'rating', l: 'Rating', t: 'pilih', opsi: ['5', '4', '3', '2', '1'] },
       { k: 'foto', l: 'Foto klien (opsional)', t: 'gambar', maks: 1 }, { k: 'bukti', l: 'Tangkapan layar chat (opsional)', t: 'gambar', maks: 1 }, { k: 'proyek', l: 'Proyek / paket' }, { k: 'tanggal', l: 'Tanggal (YYYY-MM)', ph: '2026-12' },
       { k: 'izin', l: 'Klien sudah memberi izin tampil', t: 'saklar' }, { k: 'tampil', l: 'Tampilkan di situs', t: 'saklar' }] },
+    Jasa: { judul: 'Jenis Layanan', ikon: 'sparkles', bantu: 'Kartu di seksi "Layanan" landing page (urutkan dengan tombol ▲▼). Isi Kategori portofolio yang cocok agar kartu menampilkan "N proyek" dan bisa diklik ke contohnya.', saklar: 'tampil', ikonKolom: 'ikon', ringkas: function (r) { return [r.judul, r.kategori ? 'Portofolio: ' + r.kategori : 'Tanpa kategori → tombol konsultasi WA']; }, kolom: [
+      { k: 'judul', l: 'Nama layanan', wajib: 1 }, { k: 'ikon', l: 'Ikon', t: 'ikon', opsi: ['code', 'gauge', 'rocket', 'users', 'whatsapp', 'wrench', 'sparkles', 'layout-dashboard', 'shield-check', 'smartphone', 'map', 'receipt', 'chart-column', 'database', 'qr-code', 'bot', 'palette', 'globe'] },
+      { k: 'deskripsi', l: 'Deskripsi singkat (1–2 kalimat)', t: 'area' }, { k: 'kategori', l: 'Kategori portofolio terkait (pisahkan dengan koma)', ph: 'mis. Dashboard Instansi, Monitoring' },
+      { k: 'tampil', l: 'Tampilkan di situs', t: 'saklar' }] },
+    LogoKlien: { judul: 'Logo Klien', ikon: 'handshake', bantu: 'Pasang logo hanya dengan izin pemiliknya. Seksi "Dipercaya oleh" muncul otomatis bila ada logo; 5 logo atau lebih akan bergerak pelan.', thumb: 'gambar', saklar: 'tampil', ringkas: function (r) { return [r.nama, r.tautan || 'tanpa tautan']; }, kolom: [
+      { k: 'nama', l: 'Nama instansi / usaha', wajib: 1 }, { k: 'gambar', l: 'Logo (PNG transparan disarankan)', t: 'gambar', maks: 1 }, { k: 'tautan', l: 'Tautan situs (opsional)', ph: 'https://…' },
+      { k: 'tampil', l: 'Tampilkan di situs', t: 'saklar' }] },
     Faq: { judul: 'FAQ', ikon: 'circle-help', bantu: 'FAQ juga dipakai CS AI sebagai pengetahuan.', saklar: 'aktif', ringkas: function (r) { return [r.tanya, String(r.jawab || '').slice(0, 100)]; }, kolom: [
       { k: 'tanya', l: 'Pertanyaan', wajib: 1 }, { k: 'jawab', l: 'Jawaban', t: 'area', wajib: 1 }, { k: 'aktif', l: 'Tampilkan', t: 'saklar' }] },
     KB_AI: { judul: 'Pengetahuan CS AI', ikon: 'brain', bantu: 'Tambahan pengetahuan khusus untuk CS AI (selain data situs yang sudah dibaca otomatis).', saklar: 'aktif', ringkas: function (r) { return [r.judul, String(r.isi || '').slice(0, 100)]; }, kolom: [
@@ -329,7 +340,7 @@
         (tampil.length ? '<div class="daftar-data">' + tampil.map(function (r, i) {
           var rk = K.ringkas(r), th = K.thumb ? gambarUtama(r[K.thumb]) : '';
           return '<div class="baris-data' + (K.saklar && !ya(r[K.saklar]) ? ' redup' : '') + '" data-id="' + esc(r.id) + '"><div class="urut">' + (q ? '' : '<button data-naik aria-label="Naikkan"' + (i === 0 ? ' disabled' : '') + '>' + ic('chevron-up', 'kecil') + '</button><button data-turun aria-label="Turunkan"' + (i === tampil.length - 1 ? ' disabled' : '') + '>' + ic('chevron-down', 'kecil') + '</button>') + '</div>' +
-            (K.thumb ? (th ? '<img class="thumb" src="' + esc(I.gbr(th, 200)) + '" alt="" loading="lazy">' : '<span class="thumb" style="display:grid;place-items:center">' + ic('image', 'kecil') + '</span>') : '<span></span>') +
+            (K.thumb ? (th ? '<img class="thumb" src="' + esc(I.gbr(th, 200)) + '" alt="" loading="lazy">' : '<span class="thumb" style="display:grid;place-items:center">' + ic('image', 'kecil') + '</span>') : K.ikonKolom ? '<span class="thumb" style="display:grid;place-items:center;color:var(--pink-teks);background:var(--pink-lembut)">' + ic(window.IKON_ADA && window.IKON_ADA(r[K.ikonKolom]) ? r[K.ikonKolom] : 'sparkles') + '</span>' : '<span></span>') +
             '<div style="min-width:0"><b>' + esc(rk[0]) + '</b><small>' + esc(rk[1] || '') + '</small></div><div class="baris aksi-d">' + (K.saklar ? '<label class="saklar" title="Tampilkan"><input type="checkbox" data-saklar' + (ya(r[K.saklar]) ? ' checked' : '') + ' aria-label="Tampilkan"><span></span></label>' : '') +
             '<button class="tbl-ikon kecil" data-ubah aria-label="Ubah">' + ic('pencil') + '</button><button class="tbl-ikon kecil" data-hapus aria-label="Hapus">' + ic('trash-2') + '</button></div></div>';
         }).join('') + '</div>' : UI.kosong(q ? 'Tidak ada yang cocok' : 'Belum ada data', q ? 'Coba kata kunci lain.' : 'Klik Tambah untuk mengisi.')) + '</div>';
@@ -355,6 +366,7 @@
     if (c.t === 'area') return '<div class="medan">' + lbl + '<textarea class="masukan" id="' + nm + '" data-k="' + c.k + '" rows="4" placeholder="' + esc(c.ph || '') + '">' + esc(v) + '</textarea></div>';
     if (c.t === 'saklar') return '<label class="baris" style="justify-content:space-between;padding:6px 0"><span style="font-weight:600;font-size:13.5px">' + esc(c.l) + '</span><span class="saklar"><input type="checkbox" data-k="' + c.k + '"' + (id ? (ya(v) ? ' checked' : '') : ' checked') + '><span></span></span></label>';
     if (c.t === 'pilih') return '<div class="medan">' + lbl + '<select class="masukan" id="' + nm + '" data-k="' + c.k + '">' + c.opsi.map(function (o) { return '<option' + (String(v || c.opsi[0]) === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></div>';
+    if (c.t === 'ikon') { var pilih = v || c.opsi[0]; return '<div class="medan"><span class="lbl">' + esc(c.l) + '</span><input type="hidden" data-k="' + c.k + '" value="' + esc(pilih) + '"><div class="pilih-ikon" role="radiogroup" aria-label="' + esc(c.l) + '">' + c.opsi.filter(function (o) { return !window.IKON_ADA || window.IKON_ADA(o); }).map(function (o) { return '<button type="button" role="radio" aria-checked="' + (o === pilih) + '" aria-label="' + esc(o) + '" title="' + esc(o) + '" data-ikon-pilih="' + esc(o) + '"' + (o === pilih ? ' class="aktif"' : '') + '>' + ic(o) + '</button>'; }).join('') + '</div></div>'; }
     if (c.t === 'gambar') return '<div class="medan"><span class="lbl">' + esc(c.l) + '</span><div class="gambar-daftar" data-gambar="' + c.k + '" data-maks="' + (c.maks || 1) + '"></div><div class="baris"><input class="masukan" style="flex:1;min-width:180px" placeholder="…atau tempel URL gambar lalu Enter" data-urlg="' + c.k + '"></div><span class="bantu">Gambar dikompres otomatis sebelum diunggah ke Google Drive.</span></div>';
     return '<div class="medan">' + lbl + '<input class="masukan" id="' + nm + '" data-k="' + c.k + '"' + (c.t === 'angka' ? ' inputmode="numeric"' : '') + ' value="' + esc(v) + '" placeholder="' + esc(c.ph || '') + '"></div>';
   }
@@ -399,6 +411,11 @@
     var K = KD[tabel], id = r && r.id;
     var l = laci({ judul: (id ? 'Ubah ' : 'Tambah ') + K.judul, isi: K.kolom.map(function (c) { return medanHtml(c, r ? r[c.k] : '', id); }).join(''), kaki: '<button class="tbl" data-tutup>Batal</button><button class="tbl utama kilau" data-simpan>' + ic('check') + ' Simpan</button>' });
     pasangGambar(l.el, r || {});
+    l.el.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ikon-pilih]'); if (!b) return;
+      var w = b.parentNode; w.previousElementSibling.value = b.getAttribute('data-ikon-pilih');
+      $$('[data-ikon-pilih]', w).forEach(function (x) { var on = x === b; x.classList.toggle('aktif', on); x.setAttribute('aria-checked', on); });
+    });
     l.$('[data-simpan]').onclick = function (e) {
       var row = ambilNilai(l.el);
       simpan('data.simpan', { tabel: tabel, id: id || '', row: row }, e.currentTarget).then(function () { l.tutup(); }, function (er) { if (er.fields) tampilSalah(l.el, er.fields); });
